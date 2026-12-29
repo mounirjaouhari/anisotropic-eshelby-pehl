@@ -101,14 +101,14 @@ $$
 **Cardano Phan–Thien–Tanner (PTT) normal-stress reduction:** Using a multi-mode polymer decomposition $`\eta_p = \beta_{\mathrm{ve}}(\eta_0 - \eta_\infty)`$ ($`\beta_{\mathrm{ve}} = 0.12`$) to avoid zero-shear viscosity double-counting, the affine upper-convected PTT network destruction factor $`f_0 \ge 1`$ solves Cardano's depressed cubic (**Proposition 3.4**, `CB-03`):
 
 $$
-f_0^3 - f_0^2 = 2\kappa_{\mathrm{PTT}}(\lambda_{\mathrm{ve}}\dot{\gamma})^2 \implies N_1 = \frac{2\eta_p\lambda_{\mathrm{ve}}}{f_0(\dot{\gamma})^2}\dot{\gamma}^2 = \frac{2\lambda_{\mathrm{ve}}}{\eta_p}\bigl\lVert\boldsymbol{\tau}_{p,\tau z}^{(0)}\bigr\rVert_g^2 \propto \dot{\gamma}^{2/3},
+f_0^3 - f_0^2 = 2\kappa_{\mathrm{PTT}}(\lambda_{\mathrm{ve}}\dot{\gamma})^2 \Longrightarrow N_1 = \frac{2\eta_p\lambda_{\mathrm{ve}}}{f_0(\dot{\gamma})^2}\dot{\gamma}^2 = \frac{2\lambda_{\mathrm{ve}}}{\eta_p}\bigl\lVert\boldsymbol{\tau}_{p,\tau z}^{(0)}\bigr\rVert_g^2 \propto \dot{\gamma}^{2/3},
 $$
 
 damping the cellular Deborah number $`\widetilde{\mathrm{De}}_{\mathrm{cell}} = (\lambda_{\mathrm{ve}}/f_0)V_s/\ell \ll 1`$ and producing a dimensionally exact normal-stress flux perturbation $`\mathbf{Q}_{\mathrm{PTT}}^{(1)}(\mathbf{y})`$ that vanishes identically on smooth parallel channels ($`\chi \equiv 0`$).
 
 ### 2.3 Anisotropic Non-Newtonian Eshelby Theory and Viscoelastic Structure Tensor (Section 4, Theorem 4.1, Proposition 4.2, Theorem 4.3, Corollary 4.4)
 
-**Matrix-square-root-free exterior Dirichlet-to-Neumann (DtN) identity:** For an isolated unit-area elliptical cavity $`\mathcal{E}_{r,\varphi} = \mathbf{S}_{r,\varphi}(B_1)`$ ($`\mathbf{S}_{r,\varphi} = \mathbf{R}_\varphi \operatorname{diag}(\sqrt{r}, 1/\sqrt{r})\mathbf{R}_\varphi^\top`$, $`\det\mathbf{S}_{r,\varphi} = 1`$) of arbitrary orientation $`\varphi \in [0, \pi)`$ and aspect ratio $`r \in (0, \infty)`$ enclosing the full nonlinear Carreau–Yasuda–BJS interior inside an exterior SPD tangent mobility $`\mathbf{A}_{\mathrm{out}} \in \mathcal{S}_{++}^2`$, the interior pressure-gradient jump $`\nabla_{\mathbf{z}}W\rvert_{\mathcal{E}_{r,\varphi}} \equiv \mathbf{g}_{\mathrm{in}}(r,\varphi)`$ is spatially uniform and the exterior DtN reaction collapses to (**Theorem 4.1**, `CB-04`)
+**Matrix-square-root-free exterior Dirichlet-to-Neumann (DtN) identity:** For an isolated unit-area elliptical cavity $`\mathcal{E}_{r,\varphi} = \mathbf{S}_{r,\varphi}(B_1)`$ ($`\mathbf{S}_{r,\varphi} = \mathbf{R}_\varphi \mathrm{diag}(\sqrt{r}, 1/\sqrt{r})\mathbf{R}_\varphi^\top`$, $`\det\mathbf{S}_{r,\varphi} = 1`$) of arbitrary orientation $`\varphi \in [0, \pi)`$ and aspect ratio $`r \in (0, \infty)`$ enclosing the full nonlinear Carreau–Yasuda–BJS interior inside an exterior SPD tangent mobility $`\mathbf{A}_{\mathrm{out}} \in \mathcal{S}_{++}^2`$, the interior pressure-gradient jump $`\nabla_{\mathbf{z}}W\rvert_{\mathcal{E}_{r,\varphi}} \equiv \mathbf{g}_{\mathrm{in}}(r,\varphi)`$ is spatially uniform and the exterior DtN reaction collapses to (**Theorem 4.1**, `CB-04`)
 
 $$
 \mathbf{D}_{\mathrm{ext}}(\mathbf{A}_{\mathrm{out}}, r, \varphi) = \sqrt{\det\mathbf{A}_{\mathrm{out}}}\,\mathbf{S}_{r,\varphi}^2,
