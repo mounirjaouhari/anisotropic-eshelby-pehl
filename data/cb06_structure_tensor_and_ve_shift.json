@@ -1,0 +1,18 @@
+{
+  "claim": "CB-06",
+  "unidirectional_couette_ve_shift_deg": 0.0,
+  "herringbone_shift_pos_GML_deg": 2.841330914157259,
+  "herringbone_shift_neg_GML_deg": -2.841330914157246,
+  "herringbone_antisymmetry_error_deg": 1.2878587085651816e-14,
+  "eccentricity_by_n": {
+    "1.00": 1.0000000000054636,
+    "0.60": 1.2845787183905397,
+    "0.40": 1.534181486759338,
+    "0.28": 1.7502718654831337
+  },
+  "condyle_zone1_mean_r_ptt": 6.000629826364067,
+  "condyle_zone2_pivot_mean_r_ptt": 1.3840824205556848,
+  "condyle_max_ve_shift_deg": 20.71853845410212,
+  "grid_9x11_vs_13x15_zone2_r_diff": 0.10338643154687799,
+  "status": "PASSED"
+}

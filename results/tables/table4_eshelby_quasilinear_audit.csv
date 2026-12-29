@@ -1,0 +1,5 @@
+n,Anisotropy 1/n,phi_star_Eshelby [deg],phi_star_2D_Quasilinear_FEM [deg],Abs_Angle_Diff [deg],Dipole_Rel_Diff [%]
+1.00,1.00,83.86,83.63,0.23,0.71
+0.50,2.00,83.80,83.34,0.46,1.12
+0.35,2.86,85.14,84.46,0.68,1.49
+0.28,3.57,85.75,84.97,0.78,1.61

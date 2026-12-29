@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anisotropic-eshelby-pehl"
+version = "1.0.0"
+description = "Anisotropic non-Newtonian Eshelby theory and adjoint bi-scale co-design of viscoelastic hydrogels and laser-textured articular implants on curved porous surfaces."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Mounir Jaouhari", email = "mounir.jaouhari-etu@etu.univh2c.ma" },
+  { name = "Anas Rachid" },
+]
+keywords = [
+  "poroelastohydrodynamic-lubrication",
+  "non-newtonian-homogenization",
+  "anisotropic-eshelby",
+  "topological-derivative",
+  "phan-thien-tanner",
+  "adjoint-optimization",
+  "biotribology",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "matplotlib>=3.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
+Repository = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
+Issues = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/issues"
+Archive = "https://zenodo.org"
+
+[tool.setuptools]
+package-dir = {"" = "code"}
+packages = [
+  "common",
+  "rheology",
+  "cell",
+  "eshelby",
+  "pehl_biot",
+  "adjoint_codesign",
+  "biomechanics",
+  "checks",
+]

@@ -1,0 +1,9 @@
+{
+  "claim": "CB-04",
+  "ellipse_gauge_symmetry_error": 5.126572025268371e-16,
+  "fem_2d_vs_theorem41_rel_error": 0.0068850388564393695,
+  "fem_2d_interior_uniformity_rel_std": 0.009189847819919912,
+  "rank1_tangential_gradient_jump": 7.513846138280811e-08,
+  "rank1_rayleigh_normal_flux_rel_error": 2.03486202877101e-09,
+  "status": "PASSED"
+}

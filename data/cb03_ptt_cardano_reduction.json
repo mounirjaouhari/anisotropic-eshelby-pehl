@@ -1,0 +1,9 @@
+{
+  "claim": "CB-03",
+  "max_cardano_cubic_rel_residual": 4.416842191494416e-16,
+  "n2_over_n1_gordon_schowalter_error": 1.3877787807814457e-17,
+  "high_wi_N1_power_exponent": 0.6760332699247248,
+  "f0_at_gdot_1e5": 74.01547586402152,
+  "de_cell_effective_at_gdot_5e4": 0.32084444927141276,
+  "status": "PASSED"
+}

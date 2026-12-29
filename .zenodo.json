@@ -1,0 +1,36 @@
+{
+  "title": "anisotropic-eshelby-pehl: Reproducibility and Bi-Scale Co-Design Package for Curved Synovial Poroelastohydrodynamic Lubrication",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Jaouhari, Mounir",
+      "affiliation": "ENS, Hassan II University, Casablanca, Morocco",
+      "orcid": "0000-0002-2616-9889"
+    },
+    {
+      "name": "Rachid, Anas",
+      "affiliation": "ENS, Hassan II University, Casablanca, Morocco",
+      "orcid": "0000-0002-7579-7005"
+    }
+  ],
+  "description": "Standalone open-source Python computational package, finite-element solvers, discrete-consistent adjoint drivers, datasets, and deterministic verification suites (CB-01 to CB-08) accompanying the research article 'Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces'.",
+  "keywords": [
+    "poroelastohydrodynamic lubrication",
+    "non-Newtonian homogenization",
+    "anisotropic Eshelby topological derivative",
+    "Phan-Thien-Tanner viscoelasticity",
+    "PDE-constrained adjoint co-design",
+    "biotribology"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

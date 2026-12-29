@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software or theoretical framework, please cite it as below."
+title: "anisotropic-eshelby-pehl: Reproducibility and Bi-Scale Co-Design Package for Curved Synovial Poroelastohydrodynamic Lubrication"
+type: software
+version: "1.0.0"
+license: MIT
+date-released: "2026-12-29"
+repository-code: "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
+url: "https://zenodo.org"
+abstract: >-
+  Open-source Python computational framework, two-dimensional periodic and
+  quasilinear finite-element solvers, monolithic Biot-Reynolds time
+  integrators, discrete-consistent adjoint optimization drivers, and
+  deterministic claim verification suites (CB-01 to CB-08) for multiscale
+  curved synovial poroelastohydrodynamic lubrication, anisotropic non-Newtonian
+  Eshelby topological derivatives, and 3D ISO 14243-3 rheo-topographical
+  co-design.
+authors:
+  - family-names: Jaouhari
+    given-names: Mounir
+    email: "mounir.jaouhari-etu@etu.univh2c.ma"
+    affiliation: "ENS, Hassan II University, Casablanca, Morocco"
+    orcid: "https://orcid.org/0000-0002-2616-9889"
+  - family-names: Rachid
+    given-names: Anas
+    affiliation: "ENS, Hassan II University, Casablanca, Morocco"
+    orcid: "https://orcid.org/0000-0002-7579-7005"
+keywords:
+  - poroelastohydrodynamic lubrication
+  - non-Newtonian homogenization
+  - anisotropic Eshelby topological derivative
+  - Phan-Thien-Tanner viscoelasticity
+  - PDE-constrained co-design
+  - biotribology
+references:
+  - type: article
+    title: "Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces"
+    journal: "International Journal of Non-Linear Mechanics"
+    year: 2026
+    authors:
+      - family-names: Jaouhari
+        given-names: Mounir
+        orcid: "https://orcid.org/0000-0002-2616-9889"
+      - family-names: Rachid
+        given-names: Anas
+        orcid: "https://orcid.org/0000-0002-7579-7005"
