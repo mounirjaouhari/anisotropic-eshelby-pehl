@@ -1,5 +1,5 @@
 name: Scientific Reproducibility Verification
- 
+
 on:
   push:
     branches: [main]
@@ -37,7 +37,10 @@ jobs:
         run: python reproduce_all.py --list
 
       - name: Execute deterministic verification suites (CB-01..CB-08)
-        run: python reproduce_all.py
+        env:
+          MPLBACKEND: Agg
+          PYTHONUNBUFFERED: "1"
+        run: python -u reproduce_all.py
 
       - name: Upload verification summary JSON
         uses: actions/upload-artifact@v4

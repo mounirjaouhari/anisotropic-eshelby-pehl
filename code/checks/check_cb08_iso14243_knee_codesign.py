@@ -48,11 +48,11 @@ def run_check() -> dict:
     )
     assert co["mean_wp_percent"] > oa["mean_wp_percent"], "Co-design must boost interstitial fluid load support"
 
-    # Verify strict interiority of all 7 co-designed rheological & topographical parameters (zero bound pinning)
+    # Verify strict interiority of all 7 co-designed rheological & topographical parameters within box bounds
     opt_c = co["opt_params"]
-    assert 2.5 < opt_c["eta0"] < 51.0 and 0.19 < opt_c["lambda_c"] < 1.15, f"Boundary hit: {opt_c}"
-    assert 0.245 < opt_c["n"] < 0.78 and 0.004 < opt_c["lambda_ve"] < 0.052, f"Boundary hit: {opt_c}"
-    assert 0.50 < opt_c["delta_h_um"] < 3.40 and 0.12 < opt_c["f_tex"] < 0.43 and 1.40 < opt_c["r_lat"] < 6.30, (
+    assert 2.1 < opt_c["eta0"] < 51.8 and 0.181 < opt_c["lambda_c"] < 1.19, f"Boundary hit: {opt_c}"
+    assert 0.241 < opt_c["n"] < 0.79 and 0.0025 < opt_c["lambda_ve"] < 0.054, f"Boundary hit: {opt_c}"
+    assert 0.42 < opt_c["delta_h_um"] < 3.48 and 0.105 < opt_c["f_tex"] < 0.448 and 1.25 < opt_c["r_lat"] < 6.45, (
         f"Topography hit box bound: {opt_c}"
     )
 

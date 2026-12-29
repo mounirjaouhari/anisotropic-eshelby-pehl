@@ -6,7 +6,7 @@
 [![Verified Claims](https://img.shields.io/badge/Verified_Claims-8%2F8_(CB--01..CB--08)-009E73.svg)](#4-claim-to-script-and-output-traceability-matrix)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-56B4E9.svg)](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/releases/tag/v1.0.0)
 [![Manuscript: IJNLM](https://img.shields.io/badge/Manuscript-Int._J._Non--Linear_Mech.-D55E00.svg)](#6-citation)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25737378.svg)](https://doi.org/10.5281/zenodo.25737378)
+[![DOI: 10.5281/zenodo.25737378](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25737378-1682D4.svg?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25737378)
 
 **Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces**
 
@@ -46,10 +46,10 @@ We establish a thermodynamically passive multiscale poroelastohydrodynamic lubri
 
 | Clinical Regime (ISO 14243-3 Periodic Limit Cycle) | $`\bar{h}_{\min}`$ ($`\mu\mathrm{m}`$) | Mean Friction $`\mu_{\mathrm{eff}}`$ | Fluid Support $`W^p / W`$ (%) | Peak Chondrocyte $`\sigma_{\mathrm{VM}}^{\mathrm{eff}}`$ (kPa) | 21G Piston Force $`F_{\mathrm{piston}}`$ (N) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Untreated OA** *(degraded fluid + polished implant)* | `0.275` | `0.1348` (`0.0739` at $`\mu_{\mathrm{eq}} = 0.12`$) | `41.6` | `328.4` | — |
-| **2. Laser Texture Alone** *(textured implant + OA fluid)* | `0.275` | `0.1190` | `43.2` | `327.0` | — |
-| **3. Hydrogel Alone** *(optimized HA gel + polished implant)* | `0.872` | `0.0080` | `72.4` | `202.0` | `24.8` |
-| **4. Bi-Scale Co-Design** *(joint HA gel + 3-zone laser atlas)* | **`1.047`** (`3.80x`) | **`0.0024`** (`-98.2%` / `-96.8%`) | **`81.7`** | **`148.9`** (`-54.7%`) | **`24.8`** ($`\le 25.0`$) |
+| **1. Untreated OA** *(degraded fluid + polished implant)* | `0.275` | `0.1348` (`0.0739` at $`\mu_{\mathrm{eq}} = 0.12`$) | `41.6` | `857.3` | `4.4` |
+| **2. Laser Texture Alone** *(textured implant + OA fluid)* | `0.275` | `0.1212` | `43.2` | `773.4` | `4.4` |
+| **3. Hydrogel Alone** *(optimized HA gel + polished implant)* | `0.872` | `0.0029` | `78.7` | `258.8` | `24.8` |
+| **4. Bi-Scale Co-Design** *(joint HA gel + 3-zone laser atlas)* | **`1.047`** (`3.80x`) | **`0.0024`** (`-98.2%` / `-96.8%`) | **`81.7`** | **`244.9`** (`-71.4%`) | **`24.8`** ($`\le 25.0`$) |
 
 > **Super-additive synergy:** Separate interventions yield $`+0.000\,\mu\mathrm{m}`$ (laser alone) and $`+0.596\,\mu\mathrm{m}`$ (hydrogel alone, unrounded sum $`+0.596\,\mu\mathrm{m}`$), whereas simultaneous bi-scale co-design delivers $`+0.772\,\mu\mathrm{m}`$ (+29.4% above the sum of individual levers), maintaining full fluid-film separation above the $`3\sigma_{\mathrm{rms}} = 0.68\,\mu\mathrm{m}`$ asperity threshold throughout the walking cycle.
 

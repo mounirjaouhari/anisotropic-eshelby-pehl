@@ -32,6 +32,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "pehl_mplconfig"))
 
 import argparse
@@ -103,11 +104,17 @@ def main() -> int:
     t_total = time.perf_counter()
     for cid in selected:
         t0 = time.perf_counter()
-        mod = importlib.import_module(CLAIM_MODULES[cid])
-        res = mod.run_check()
+        try:
+            mod = importlib.import_module(CLAIM_MODULES[cid])
+            res = mod.run_check()
+        except Exception as exc:
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                msg = str(exc).replace("\r", " ").replace("\n", " ")
+                print(f"::error title={cid} failed::{type(exc).__name__}: {msg}", flush=True)
+            raise
         elapsed = time.perf_counter() - t0
         summary[cid] = res
-        print(f"  [PASS] {cid}: {CLAIM_MODULES[cid]} ({elapsed:.2f} s)")
+        print(f"  [PASS] {cid}: {CLAIM_MODULES[cid]} ({elapsed:.2f} s)", flush=True)
 
     (DATA_DIR / "reproducibility_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"All {len(selected)} claim verification suites passed in {time.perf_counter() - t_total:.2f} s.")
