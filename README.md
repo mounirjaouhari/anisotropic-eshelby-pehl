@@ -6,7 +6,7 @@
 [![Verified Claims](https://img.shields.io/badge/Verified_Claims-8%2F8_(CB--01..CB--08)-009E73.svg)](#4-claim-to-script-and-output-traceability-matrix)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-56B4E9.svg)](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/releases/tag/v1.0.0)
 [![Manuscript: IJNLM](https://img.shields.io/badge/Manuscript-Int._J._Non--Linear_Mech.-D55E00.svg)](#6-citation)
-[![Archive: Zenodo](https://img.shields.io/badge/Archive-Zenodo-1682D4.svg)](https://zenodo.org)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25737378.svg)](https://doi.org/10.5281/zenodo.25737378)
 
 **Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces**
 
@@ -15,6 +15,7 @@
 - **Anas Rachid** — ENS, Hassan II University, Casablanca, Morocco · [ORCID: 0000-0002-7579-7005](https://orcid.org/0000-0002-7579-7005)
 
 **Repository:** [https://github.com/mounirjaouhari/anisotropic-eshelby-pehl](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl)  
+**Archive (Zenodo DOI):** [https://doi.org/10.5281/zenodo.25737378](https://doi.org/10.5281/zenodo.25737378)  
 **License:** [MIT License](LICENSE)
 
 <p align="center">
@@ -269,7 +270,8 @@ If you use this theoretical model, numerical methodology, or software package in
   version   = {1.0.0},
   license   = {MIT},
   publisher = {Zenodo},
-  url       = {https://github.com/mounirjaouhari/anisotropic-eshelby-pehl}
+  doi       = {10.5281/zenodo.25737378},
+  url       = {https://doi.org/10.5281/zenodo.25737378}
 }
 ```
 

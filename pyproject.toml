@@ -45,7 +45,7 @@ dependencies = [
 Homepage = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
 Repository = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
 Issues = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/issues"
-Archive = "https://zenodo.org"
+Archive = "https://doi.org/10.5281/zenodo.25737378"
 
 [tool.setuptools]
 package-dir = {"" = "code"}
