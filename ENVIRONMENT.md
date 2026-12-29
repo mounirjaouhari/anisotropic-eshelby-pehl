@@ -1,6 +1,6 @@
 # Execution Environment Specification
 
-- **Language:** Python $\ge 3.10$ (100% open-source scientific stack under the [MIT License](LICENSE); zero proprietary software required for core verification and 3D ISO 14243-3 condyle co-design).
+- **Language:** Python $`\ge 3.10`$ (100% open-source scientific stack under the [MIT License](LICENSE); zero proprietary software required for core verification and 3D ISO 14243-3 condyle co-design).
 - **Core dependencies (`requirements.txt` / `pyproject.toml`):**
   - `numpy >= 1.26`
   - `scipy >= 1.12`

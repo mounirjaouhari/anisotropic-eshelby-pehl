@@ -11,6 +11,8 @@
 *.yml  text eol=lf
 *.yaml text eol=lf
 
-# Treat generated figures as binary assets
+# Treat generated figures and illustrations as binary assets
 *.pdf  binary
 *.png  binary
+*.jpg  binary
+*.jpeg binary
