@@ -3,8 +3,7 @@
   "version": "1.0.0",
   "upload_type": "software",
   "access_right": "open",
-  "license": "MIT",
-  "publication_date": "2026-12-29",
+  "license": "mit",
   "creators": [
     {
       "name": "Jaouhari, Mounir",
@@ -25,12 +24,5 @@
     "Phan-Thien-Tanner viscoelasticity",
     "PDE-constrained adjoint co-design",
     "biotribology"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl",
-      "relation": "isSupplementTo",
-      "scheme": "url"
-    }
   ]
 }
