@@ -3,11 +3,11 @@ message: "If you use this software or theoretical framework, please cite it as b
 title: "anisotropic-eshelby-pehl: Reproducibility and Bi-Scale Co-Design Package for Curved Synovial Poroelastohydrodynamic Lubrication"
 type: software
 version: "2.0.0"
-doi: "10.5281/zenodo.25737377"
+doi: "10.5281/zenodo.25889695"
 license: MIT
 date-released: "2027-01-02"
 repository-code: "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
-url: "https://doi.org/10.5281/zenodo.25737377"
+url: "https://doi.org/10.5281/zenodo.25889695"
 abstract: >-
   Open-source Python computational framework, two-dimensional periodic and
   quasilinear finite-element solvers, monolithic 2D and 3D coupled stratified
