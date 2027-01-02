@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anisotropic-eshelby-pehl"
-version = "1.0.0"
+version = "2.0.0"
 description = "Anisotropic non-Newtonian Eshelby theory and adjoint bi-scale co-design of viscoelastic hydrogels and laser-textured articular implants on curved porous surfaces."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -45,7 +45,7 @@ dependencies = [
 Homepage = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
 Repository = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
 Issues = "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/issues"
-Archive = "https://doi.org/10.5281/zenodo.25737378"
+Archive = "https://doi.org/10.5281/zenodo.25737377"
 
 [tool.setuptools]
 package-dir = {"" = "code"}

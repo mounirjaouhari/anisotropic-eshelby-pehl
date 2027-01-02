@@ -4,9 +4,10 @@ friction and unilateral cavitation Reynolds coupling (Section 2, Eqs. 1--10; Cla
 
 Unit convention (distinguishing Mow hydraulic permeability from geometric Darcy permeability):
   - `k0_mow` is Mow's hydraulic permeability `k_hyd = K_Darcy / eta_int` in `[m^4 N^-1 s^-1]`
-    (`~ 2.2e-15 m^4 N^-1 s^-1` healthy, `~ 7.5e-15 m^4 N^-1 s^-1` osteoarthritic; Holmes & Mow 1990).
+    (`2.519e-15 m^4 N^-1 s^-1` healthy, Holmes & Mow 1990, p. 1152; `7.5e-15 m^4 N^-1 s^-1` is an
+    assumed osteoarthritic degradation scenario, not a tabulated measurement).
   - Intrinsic geometric Darcy permeability is `K_Darcy = k0_mow * eta_int` in `[m^2]`
-    (`~ 2.2e-18 m^2`, i.e., `sqrt(K_Darcy) ~ 1.5 nm`, matching 3--10 nm cartilage nanopores).
+    (`2.519e-18 m^2`, i.e., `sqrt(K_Darcy) ~ 1.6 nm`).
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ class StratifiedCartilageParams:
     E_tens_ML_Pa: tuple[float, float, float] = (3.8e6, 1.0e6, 0.4e6)    # Transverse tensile moduli (SZ, MZ, DZ) [Pa]
     phi_f0_zones: tuple[float, float, float] = (0.75, 0.80, 0.65)       # Fluid porosities (Wan et al. Table 1) [-]
     c_FCD0_zones_mol_m3: tuple[float, float, float] = (120.0, 250.0, 200.0)  # Fixed charge density [mol/m^3 = uEq/mL]
-    k0_mow: float = 2.2e-15                # Baseline Mow hydraulic permeability K_Darcy/eta_int [m^4/(N.s)]
+    k0_mow: float = 2.519e-15              # Mow hydraulic permeability K_Darcy/eta_int (Holmes & Mow 1990, p. 1152) [m^4/(N.s)]
     eta_int: float = 1.0e-3                # Interstitial water viscosity [Pa.s]
     M_k: float = 4.638                     # Holmes & Mow (1990, Fig. 3) permeability compaction exponent [-]
     c_ext_mol_m3: float = 150.0            # Physiological 0.15 M NaCl bath [mol/m^3]
@@ -43,7 +44,11 @@ class StratifiedCartilageParams:
 
     @classmethod
     def osteoarthritic(cls) -> "StratifiedCartilageParams":
-        """Grade II-III osteoarthritic tibial cartilage: SZ collagen fibrillation, GAG/FCD loss, elevated k0."""
+        """Assumed osteoarthritic degradation scenario (SZ collagen fibrillation, GAG/FCD loss, elevated k0).
+
+        These values are modelling assumptions of this study; they are not taken from Wan, Guo & Mow (2010),
+        whose Table 1 reports healthy tissue only.
+        """
         return cls(
             thickness_m=1.8e-3,
             H_A_zones_Pa=(0.42e6, 0.55e6, 0.85e6),

@@ -5,13 +5,13 @@ Implements Section 4 of the article:
     and uniform nonlinear interior pressure-gradient jump `g_in(r, phi)`.
   - Proposition 4.2: Body-fitted 2D P1 finite-element solver for the quasilinear Carreau-Yasuda
     exterior transmission problem on `B_{R_inf}(0)`.
-  - Theorem 4.3 & Corollary 4.4: Non-commutative resolvent viscoelastic structure tensor `M_cost^VE`,
-    closed-form rational dimple aspect-ratio law `r*`, and `N1` herringbone angular shift.
+  - Theorem 4.3 & Corollary 4.4: Non-commutative resolvent structure tensor `M_cost^(0)`,
+    closed-form rational dimple aspect-ratio law `r*`, and orthogonal equivariance of the groove law.
 """
 from __future__ import annotations
 
 from .anisotropic_eshelby import (
-    assemble_viscoelastic_structure_tensor,
+    assemble_structure_tensor,
     build_conformal_ellipse_fem_mesh,
     exterior_reaction_tensor_Dext,
     optimal_groove_from_structure_tensor,
@@ -21,7 +21,7 @@ from .anisotropic_eshelby import (
 )
 
 __all__ = [
-    "assemble_viscoelastic_structure_tensor",
+    "assemble_structure_tensor",
     "build_conformal_ellipse_fem_mesh",
     "exterior_reaction_tensor_Dext",
     "optimal_groove_from_structure_tensor",

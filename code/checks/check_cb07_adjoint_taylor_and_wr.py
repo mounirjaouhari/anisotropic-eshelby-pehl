@@ -17,10 +17,111 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import pubstyle as ps
 from common.paths import DATA_DIR, FIGURES_DIR, ensure_dirs
+from pehl_biot.condyle_3d_pehl_solver import Condyle3DPEHLSolver
 from pehl_biot.coupled_pehl_solver import CoupledStripPEHLSolver
 from pehl_biot.mixed_biot_reynolds import StratifiedCartilageParams
 from rheology.carreau_yasuda import CarreauYasudaParams
 from rheology.injectability_wr import SyringeSpec, evaluate_injectability_constraint
+
+
+def render_syringe_feasibility_figure(theta_star: dict | None, eta0_max_newt: float | None = None) -> None:
+    """Render Figure 7: 21G feasibility map and force breakdown on the slice `(lambda_c*, lambda_ve*)` of the
+    hydrogel `theta_star` (keys `eta0, lambda_c, n, lambda_ve`); the reference HA gel is used when it is `None`.
+    Panel (a) also shows the admissibility limit `R_split = 1` of the multi-mode Carreau/PTT split."""
+    from rheology.injectability_wr import compute_piston_force_at_target_flow
+    from rheology.ptt_viscoelastic import multimode_split_ratio
+
+    spec = SyringeSpec()
+    if eta0_max_newt is None:
+        eta0_max_newt = float((np.pi * (spec.R_needle ** 4) * spec.delta_p_max) / (8.0 * spec.L_needle * spec.Q_inj))
+    star_label = "Co-design" if theta_star is not None else "Reference gel"
+    if theta_star is None:
+        theta_star = {"eta0": 11.0, "lambda_c": 0.20, "n": 0.36, "lambda_ve": 0.026}
+    lam_c_opt = float(theta_star["lambda_c"])
+    lam_ve_opt = float(theta_star["lambda_ve"])
+    eta0_star = float(theta_star["eta0"])
+    n_star = float(theta_star["n"])
+
+    eta_grid = np.logspace(np.log10(0.14), np.log10(125.0), 48)  # full abscissa range of panel (a) [Pa.s]
+    n_grid = np.linspace(0.20, 0.95, 40)
+    G_map_mL_s = np.zeros((len(n_grid), len(eta_grid)))
+    split_map = np.zeros_like(G_map_mL_s)
+    for i_n, nv in enumerate(n_grid):
+        for j_e, ev in enumerate(eta_grid):
+            p_ij = CarreauYasudaParams(eta0=float(ev), eta_inf=1.0e-3, lambda_c=lam_c_opt, n=float(nv), a=2.0)
+            res_ij = evaluate_injectability_constraint(p_ij, spec, lambda_ve=lam_ve_opt)
+            G_map_mL_s[i_n, j_e] = float(res_ij["G_inj"]) * 1.0e6  # mL/s (< 0 is injectable)
+            split_map[i_n, j_e] = multimode_split_ratio(p_ij, lam_ve_opt, spec.kappa_ptt, spec.beta_ve)[0]
+
+    eta_hi = max(38.0, 1.6 * eta0_star)
+    eta_sweep = np.linspace(0.5, eta_hi, 48)
+    f_tot_list: list[float] = []
+    f_cap_list: list[float] = []
+    f_bag_list: list[float] = []
+    for ev in eta_sweep:
+        p_ev = CarreauYasudaParams(eta0=float(ev), eta_inf=1.0e-3, lambda_c=lam_c_opt, n=n_star, a=2.0)
+        pf = compute_piston_force_at_target_flow(p_ev, lambda_ve=lam_ve_opt, spec=spec)
+        f_cap = spec.F_glide + spec.A_barrel * (2.0 * spec.L_needle / spec.R_needle) * pf["tau_w_inj_Pa"]
+        f_bag = spec.A_barrel * spec.C_bagley * pf["N1_w_inj_Pa"]
+        f_tot_list.append(float(pf["F_piston_21G_N"]))
+        f_cap_list.append(float(f_cap))
+        f_bag_list.append(float(f_bag))
+    pf_star = compute_piston_force_at_target_flow(
+        CarreauYasudaParams(eta0=eta0_star, eta_inf=1.0e-3, lambda_c=lam_c_opt, n=n_star, a=2.0),
+        lambda_ve=lam_ve_opt, spec=spec,
+    )
+
+    ps.apply("elsarticle")
+    fig, axes = plt.subplots(1, 2, figsize=ps.figsize(1.0, 0.38))
+
+    EE, NN = np.meshgrid(eta_grid, n_grid, indexing="xy")
+    cf = axes[0].contourf(EE, NN, -G_map_mL_s, levels=16, cmap="RdYlBu")
+    axes[0].contour(EE, NN, G_map_mL_s, levels=[0.0], colors=["#000000"], linewidths=1.8)
+    if float(np.min(split_map)) < 1.0 < float(np.max(split_map)):
+        # Inadmissible multi-mode split (R_split > 1): hatched region bounded by the dashed line
+        axes[0].contourf(EE, NN, split_map, levels=[1.0, float(np.max(split_map)) + 1.0], colors="none", hatches=["////"])
+        axes[0].contour(EE, NN, split_map, levels=[1.0], colors=["#000000"], linewidths=1.2, linestyles="--")
+        axes[0].plot([], [], color="#000000", linestyle="--", linewidth=1.2, label=r"$R_{\mathrm{split}} = 1$ (hatched: $> 1$)")
+    cb = fig.colorbar(cf, ax=axes[0], fraction=0.046, pad=0.03)
+    cb.set_label(r"Flow margin $Q(\tau_{w,\max}) - Q_{\mathrm{inj}}$ [mL/s]")
+    axes[0].scatter([eta0_star], [n_star], color="#000000", marker="*", s=82, zorder=6,
+                    label=star_label + r" ($\eta_0^*=%.1f, n^*=%.2f$)" % (eta0_star, n_star))
+    axes[0].axvline(eta0_max_newt, color="#D55E00", linestyle=":", linewidth=1.4, label=f"Newt. limit ({eta0_max_newt:.2f} Pa\u00b7s)")
+    axes[0].text(
+        0.19, 0.50, "Injectable\n" + r"($F_p \leq %.0f$ N)" % spec.F_max,
+        fontsize=6.5, color="#000000",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#999999", alpha=0.90, lw=0.6),
+    )
+    axes[0].set_xscale("log")
+    axes[0].set_xlim(0.14, 125.0)
+    axes[0].set_ylim(0.20, 0.95)
+    axes[0].set_xlabel(r"Zero-shear viscosity $\eta_0$ [Pa$\cdot$s]")
+    axes[0].set_ylabel(r"Shear-thinning index $n$")
+    axes[0].set_title(r"(a) 21G feasibility ($\lambda_c^*=%.3f$ s, $\lambda_{\mathrm{ve}}^*=%.3f$ s)" % (lam_c_opt, lam_ve_opt))
+    axes[0].legend(loc="upper right", fontsize=6.4)
+
+    axes[1].plot(eta_sweep, f_tot_list, color="#0072B2", linestyle="-", label=r"Total piston force $F_{\mathrm{piston}}$")
+    axes[1].plot(eta_sweep, f_cap_list, color="#009E73", linestyle="--", label=r"Capillary shear + seal $F_{\mathrm{glide}}$")
+    axes[1].plot(eta_sweep, f_bag_list, color="#CC79A7", linestyle="-.", label=r"Cardano" + "\u2013" + r"Bagley entrance $C_{\mathrm{Bag}}N_1$")
+    axes[1].axhline(spec.F_max, color="#D55E00", linestyle=":", linewidth=1.35, label=r"Force ceiling $F_{\max} = %.0f$ N" % spec.F_max)
+    f_star = float(pf_star["F_piston_21G_N"])
+    axes[1].scatter([eta0_star], [f_star], color="#000000", marker="*", s=82, zorder=6)
+    axes[1].annotate(
+        f"{star_label}\n({f_star:.1f} N)",
+        (eta0_star, f_star),
+        xytext=(eta0_star + 0.28 * eta_hi, 0.62 * f_star), fontsize=6.5,
+        bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#999999", alpha=0.90, lw=0.6),
+        arrowprops=dict(arrowstyle="->", color="#222222", lw=0.85),
+    )
+    axes[1].set_xlim(0.0, eta_hi)
+    axes[1].set_ylim(0.0, max(42.5, 1.1 * max(f_tot_list)))
+    axes[1].set_xlabel(r"Zero-shear viscosity $\eta_0$ [Pa$\cdot$s] ($n^*=%.2f$)" % n_star)
+    axes[1].set_ylabel(r"21G extrusion force $F_{\mathrm{piston}}$ [N]")
+    axes[1].set_title("(b) Extrusion force breakdown")
+    axes[1].grid(True)
+    axes[1].legend(loc="upper left", fontsize=6.2)
+
+    ps.save(fig, FIGURES_DIR / "fig07_adjoint_taylor_and_syringe")
 
 
 def run_check() -> dict:
@@ -76,7 +177,8 @@ def run_check() -> dict:
     )
 
     # 2. Algebraic Weissenberg-Rabinowitsch-Bagley 21G syringe Taylor test (including lambda_ve)
-    p0 = CarreauYasudaParams(eta0=28.0, eta_inf=1.0e-3, lambda_c=0.35, n=0.30, a=2.0)
+    # Reference hydrogel of the Taylor test, injectable under the force ceiling F_max
+    p0 = CarreauYasudaParams(eta0=14.0, eta_inf=1.0e-3, lambda_c=0.35, n=0.30, a=2.0)
     lam_ve0 = 0.022
     spec = SyringeSpec()
     wr0 = evaluate_injectability_constraint(p0, spec, lambda_ve=lam_ve0)
@@ -99,7 +201,36 @@ def run_check() -> dict:
     slope_wr = float(np.polyfit(np.log10(steps[1:]), np.log10(rem_wr[1:]), 1)[0])
     assert abs(slope_wr - 2.0) < 0.03 and G_inj0 < 0.0, f"WR Taylor failed: slope={slope_wr}, G_inj0={G_inj0}"
 
-    # Compute maximum admissible Newtonian viscosity eta0_max_Newt at F_max = 25 N (Poiseuille exact)
+    # 2b. Monolithic 3D J-curve Condyle Biot-Donnan-Reynolds-Eshelby discrete transpose adjoint Taylor test
+    cart_oa = StratifiedCartilageParams.osteoarthritic()
+    slv_3d = Condyle3DPEHLSolver(cart_oa, Nx=7, Ny=9, Nz=3, mu_eq=0.12)
+    th_3d = np.array([11.0, 0.20, 0.36, 0.026], dtype=float)
+    tx_3d = {"delta_h": 1.6e-6, "f_tex": 0.28, "phi_rad": 0.85, "r_aspect": 3.6}
+    adj_3d = slv_3d.evaluate_objective_and_adjoint(th_3d, tx_3d, n_steps_per_cycle=12, n_cycles=1)
+    J3d_0 = float(adj_3d["J_objective"])
+    g3d_th = np.asarray(adj_3d["grad_theta"], dtype=float)
+    g3d_tx = adj_3d["grad_tex"]
+    d3d_th = np.array([1.2, 0.025, 0.035, 0.003], dtype=float)
+    d3d_tx = {"delta_h": 0.18e-6, "f_tex": 0.025, "phi_rad": 0.12, "r_aspect": 0.35}
+    g_dot_dtx = sum(float(g3d_tx[k]) * d3d_tx[k] for k in d3d_tx)
+
+    rem_3d_th: list[float] = []
+    rem_3d_tx: list[float] = []
+    for s in steps:
+        J3_th = float(slv_3d.solve_cycles(th_3d + s * d3d_th, tx_3d, n_steps_per_cycle=12, n_cycles=1)["J_objective"])
+        rem_3d_th.append(abs(J3_th - J3d_0 - s * float(np.dot(g3d_th, d3d_th))))
+
+        tx_s = {k: tx_3d[k] + s * d3d_tx[k] for k in tx_3d}
+        J3_tx = float(slv_3d.solve_cycles(th_3d, tx_s, n_steps_per_cycle=12, n_cycles=1)["J_objective"])
+        rem_3d_tx.append(abs(J3_tx - J3d_0 - s * g_dot_dtx))
+
+    slope_3d_th = float(np.polyfit(np.log10(steps[2:]), np.log10(rem_3d_th[2:]), 1)[0])
+    slope_3d_tx = float(np.polyfit(np.log10(steps[2:]), np.log10(rem_3d_tx[2:]), 1)[0])
+    assert abs(slope_3d_th - 2.0) < 0.05 and abs(slope_3d_tx - 2.0) < 0.05, (
+        f"3D condyle adjoint Taylor slopes failed: theta={slope_3d_th}, tex={slope_3d_tx}"
+    )
+
+    # Compute maximum admissible Newtonian viscosity eta0_max_Newt at the force ceiling F_max (Poiseuille exact)
     # Q_inj = (pi R^4 / (8 eta L)) * DeltaP_max  =>  eta_max_Newt = (pi R^4 DeltaP_max) / (8 L Q_inj)
     eta0_max_newt = float((np.pi * (spec.R_needle ** 4) * spec.delta_p_max) / (8.0 * spec.L_needle * spec.Q_inj))
 
@@ -129,105 +260,40 @@ def run_check() -> dict:
 
     s_arr = np.asarray(steps)
     ref_s2 = rem_theta[-1] * ((s_arr / steps[-1]) ** 2)
-    ax_sm[1].loglog(s_arr, rem_theta, marker="o", label="Biot\u2013Reynolds " + r"$\nabla_{\boldsymbol{\theta}}\hat{\mathcal{J}}$")
-    ax_sm[1].loglog(s_arr, rem_chi, marker="s", label="Biot\u2013Reynolds " + r"$\nabla_{\chi}\hat{\mathcal{J}}$")
+    ax_sm[1].loglog(s_arr, rem_theta, marker="o", label="2D strip " + r"$\nabla_{\boldsymbol{\theta}}\hat{\mathcal{J}}$")
+    ax_sm[1].loglog(s_arr, rem_chi, marker="s", label="2D strip " + r"$\nabla_{\chi}\hat{\mathcal{J}}$")
+    ax_sm[1].loglog(s_arr, rem_3d_th, marker="D", color="#CC79A7", label="3D condyle " + r"$\nabla_{\boldsymbol{\theta}}\hat{\mathcal{J}}$")
     ax_sm[1].loglog(s_arr, np.asarray(rem_wr) * 1.0e5, marker="^", label=r"$10^5 \times$ " + "WR\u2013Bagley " + r"$\nabla \mathcal{G}_{\mathrm{inj}}$")
     ax_sm[1].loglog(s_arr, ref_s2, color="#000000", linestyle="--", label=r"Exact $\mathcal{O}(s^2)$ slope")
-    ax_sm[1].set_ylim(6.0e-12, 5.5e-4)
+    ax_sm[1].set_ylim(3.0e-12, 1.2e-3)
     ax_sm[1].set_xlabel(r"Perturbation step size $s$")
     ax_sm[1].set_ylabel(r"First-order Taylor remainder $|R_1(s)|$")
-    ax_sm[1].set_title(f"(b) Discrete adjoint slopes ({slope_theta:.2f}, {slope_chi:.2f})")
+    ax_sm[1].set_title(f"(b) Adjoint slopes (2D {slope_theta:.2f}, 3D {slope_3d_th:.2f})")
     ax_sm[1].grid(True)
-    ax_sm[1].legend(loc="upper left", fontsize=6.6)
+    ax_sm[1].legend(loc="upper left", fontsize=6.0)
 
     ps.save(fig_sm, FIGURES_DIR / "fig_sm01_unit_and_taylor_tests")
 
-    # 4. Render Main Body Figure 7 on the exact co-designed slice (lambda_c* = 0.228 s, lambda_ve* = 0.032 s)
-    from rheology.injectability_wr import compute_piston_force_at_target_flow
-    lam_c_opt = 0.2279738
-    lam_ve_opt = 0.0318785
-    eta0_star = 22.104212
-    n_star = 0.309445
-
-    eta_grid = np.logspace(-0.5, 2.1, 44)  # 0.31 to 125 Pa.s
-    n_grid = np.linspace(0.20, 0.95, 40)
-    G_map_mL_s = np.zeros((len(n_grid), len(eta_grid)))
-    for i_n, nv in enumerate(n_grid):
-        for j_e, ev in enumerate(eta_grid):
-            p_ij = CarreauYasudaParams(eta0=float(ev), eta_inf=1.0e-3, lambda_c=lam_c_opt, n=float(nv), a=2.0)
-            res_ij = evaluate_injectability_constraint(p_ij, spec, lambda_ve=lam_ve_opt)
-            G_map_mL_s[i_n, j_e] = float(res_ij["G_inj"]) * 1.0e6  # mL/s (< 0 is injectable!)
-
-    eta_sweep = np.linspace(0.5, 38.0, 48)
-    f_tot_list: list[float] = []
-    f_cap_list: list[float] = []
-    f_bag_list: list[float] = []
-    for ev in eta_sweep:
-        p_ev = CarreauYasudaParams(eta0=float(ev), eta_inf=1.0e-3, lambda_c=lam_c_opt, n=n_star, a=2.0)
-        pf = compute_piston_force_at_target_flow(p_ev, lambda_ve=lam_ve_opt, spec=spec)
-        f_cap = spec.F_glide + spec.A_barrel * (2.0 * spec.L_needle / spec.R_needle) * pf["tau_w_inj_Pa"]
-        f_bag = spec.A_barrel * spec.C_bagley * pf["N1_w_inj_Pa"]
-        f_tot_list.append(float(pf["F_piston_21G_N"]))
-        f_cap_list.append(float(f_cap))
-        f_bag_list.append(float(f_bag))
-    pf_star = compute_piston_force_at_target_flow(
-        CarreauYasudaParams(eta0=eta0_star, eta_inf=1.0e-3, lambda_c=lam_c_opt, n=n_star, a=2.0),
-        lambda_ve=lam_ve_opt, spec=spec,
-    )
-
-    ps.apply("elsarticle")
-    fig, axes = plt.subplots(1, 2, figsize=ps.figsize(1.0, 0.38))
-
-    EE, NN = np.meshgrid(eta_grid, n_grid, indexing="xy")
-    cf = axes[0].contourf(EE, NN, -G_map_mL_s, levels=16, cmap="RdYlBu")
-    axes[0].contour(EE, NN, G_map_mL_s, levels=[0.0], colors=["#000000"], linewidths=1.8)
-    cb = fig.colorbar(cf, ax=axes[0], fraction=0.046, pad=0.03)
-    cb.set_label(r"Flow margin $Q(\tau_{w,\max}) - Q_{\mathrm{inj}}$ [mL/s]")
-    axes[0].scatter([eta0_star], [n_star], color="#000000", marker="*", s=82, zorder=6, label=r"Co-design ($\eta_0^*=22.1, n^*=0.31$)")
-    axes[0].axvline(eta0_max_newt, color="#D55E00", linestyle=":", linewidth=1.4, label=f"Newt. limit ({eta0_max_newt:.2f} Pa\u00b7s)")
-    axes[0].text(
-        0.44, 0.27, "Injectable\n" + r"($F_p \leq 25$ N)",
-        fontsize=6.5, color="#000000",
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#999999", alpha=0.90, lw=0.6),
-    )
-    axes[0].set_xscale("log")
-    axes[0].set_xlim(0.14, 125.0)
-    axes[0].set_ylim(0.20, 0.95)
-    axes[0].set_xlabel(r"Zero-shear viscosity $\eta_0$ [Pa$\cdot$s]")
-    axes[0].set_ylabel(r"Shear-thinning index $n$")
-    axes[0].set_title(r"(a) 21G feasibility ($\lambda_c^*=0.228$ s, $\lambda_{\mathrm{ve}}^*=0.032$ s)")
-    axes[0].legend(loc="upper right", fontsize=6.4)
-
-    axes[1].plot(eta_sweep, f_tot_list, color="#0072B2", linestyle="-", label=r"Total piston force $F_{\mathrm{piston}}$")
-    axes[1].plot(eta_sweep, f_cap_list, color="#009E73", linestyle="--", label=r"Capillary shear + seal $F_{\mathrm{glide}}$")
-    axes[1].plot(eta_sweep, f_bag_list, color="#CC79A7", linestyle="-.", label=r"Cardano" + "\u2013" + r"Bagley entrance $C_{\mathrm{Bag}}N_1$")
-    axes[1].axhline(spec.F_max, color="#D55E00", linestyle=":", linewidth=1.35, label=r"Clinical ceiling $F_{\max} = 25$ N")
-    axes[1].scatter([eta0_star], [pf_star["F_piston_21G_N"]], color="#000000", marker="*", s=82, zorder=6)
-    axes[1].annotate(
-        f"Co-design\n({pf_star['F_piston_21G_N']:.1f} N)",
-        (eta0_star, pf_star["F_piston_21G_N"]),
-        xytext=(24.8, 13.5), fontsize=6.5,
-        bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#999999", alpha=0.90, lw=0.6),
-        arrowprops=dict(arrowstyle="->", color="#222222", lw=0.85),
-    )
-    axes[1].set_xlim(0.0, 38.0)
-    axes[1].set_ylim(0.0, 42.5)
-    axes[1].set_xlabel(r"Zero-shear viscosity $\eta_0$ [Pa$\cdot$s] ($n^*=0.31$)")
-    axes[1].set_ylabel(r"21G extrusion force $F_{\mathrm{piston}}$ [N]")
-    axes[1].set_title("(b) Capillary vs. entrance force breakdown")
-    axes[1].grid(True)
-    axes[1].legend(loc="upper left", fontsize=6.2)
-
-    ps.save(fig, FIGURES_DIR / "fig07_adjoint_taylor_and_syringe")
+    # 4. Render Main Body Figure 7 on the rheological slice of the co-designed hydrogel when check CB-08 has
+    #    already produced it (CB-08 re-renders the figure with its optimum), otherwise on the reference HA gel
+    cb08_path = DATA_DIR / "cb08_iso14243_knee_codesign.json"
+    theta_star = None
+    if cb08_path.exists():
+        theta_star = json.loads(cb08_path.read_text(encoding="utf-8")).get("Co_Design", {}).get("opt_params")
+    render_syringe_feasibility_figure(theta_star, eta0_max_newt)
 
     payload = {
         "claim": "CB-07",
         "step_sizes": steps,
         "coupled_biot_reynolds_theta_remainders": rem_theta,
         "coupled_biot_reynolds_chi_remainders": rem_chi,
+        "condyle_3d_theta_remainders": rem_3d_th,
+        "condyle_3d_tex_remainders": rem_3d_tx,
         "wr_bagley_remainders": rem_wr,
         "taylor_slope_theta": slope_theta,
         "taylor_slope_chi": slope_chi,
+        "taylor_slope_3d_theta": slope_3d_th,
+        "taylor_slope_3d_tex": slope_3d_tx,
         "taylor_slope_wr_bagley": slope_wr,
         "G_inj_ref_m3_per_s": G_inj0,
         "newtonian_max_injectable_eta0_Pa_s": eta0_max_newt,

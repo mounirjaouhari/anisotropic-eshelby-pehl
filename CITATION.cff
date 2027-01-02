@@ -2,29 +2,30 @@ cff-version: 1.2.0
 message: "If you use this software or theoretical framework, please cite it as below."
 title: "anisotropic-eshelby-pehl: Reproducibility and Bi-Scale Co-Design Package for Curved Synovial Poroelastohydrodynamic Lubrication"
 type: software
-version: "1.0.0"
-doi: "10.5281/zenodo.25737378"
+version: "2.0.0"
+doi: "10.5281/zenodo.25737377"
 license: MIT
-date-released: "2026-12-29"
+date-released: "2027-01-02"
 repository-code: "https://github.com/mounirjaouhari/anisotropic-eshelby-pehl"
-url: "https://doi.org/10.5281/zenodo.25737378"
+url: "https://doi.org/10.5281/zenodo.25737377"
 abstract: >-
   Open-source Python computational framework, two-dimensional periodic and
-  quasilinear finite-element solvers, monolithic Biot-Reynolds time
-  integrators, discrete-consistent adjoint optimization drivers, and
+  quasilinear finite-element solvers, monolithic 2D and 3D coupled stratified
+  Biot-Donnan-Reynolds-Eshelby time integrators, discrete-consistent transpose
+  adjoint optimization drivers, standalone 3D WebGL PBR digital twin, and
   deterministic claim verification suites (CB-01 to CB-08) for multiscale
   curved synovial poroelastohydrodynamic lubrication, anisotropic non-Newtonian
-  Eshelby topological derivatives, and 3D ISO 14243-3 rheo-topographical
-  co-design.
+  Eshelby topological derivatives, and bi-scale rheo-topographical co-design of
+  a multi-radius J-curve knee condyle under a periodic ISO 14243-3 gait cycle.
 authors:
   - family-names: Jaouhari
     given-names: Mounir
     email: "mounir.jaouhari-etu@etu.univh2c.ma"
-    affiliation: "ENS, Hassan II University, Casablanca, Morocco"
+    affiliation: "Department of Mathematics, Computer Science and Engineering Sciences, Ecole Normale Superieure (ENS), Hassan II University of Casablanca, Route d'El Jadida, Km 9, BP 50069, Ghandi, Casablanca, Morocco"
     orcid: "https://orcid.org/0000-0002-2616-9889"
   - family-names: Rachid
     given-names: Anas
-    affiliation: "ENS, Hassan II University, Casablanca, Morocco"
+    affiliation: "Department of Mathematics, Computer Science and Engineering Sciences, Ecole Normale Superieure (ENS), Hassan II University of Casablanca, Route d'El Jadida, Km 9, BP 50069, Ghandi, Casablanca, Morocco"
     orcid: "https://orcid.org/0000-0002-7579-7005"
 keywords:
   - poroelastohydrodynamic lubrication
@@ -36,7 +37,7 @@ keywords:
 references:
   - type: article
     title: "Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces"
-    journal: "International Journal of Non-Linear Mechanics"
+    journal: "Journal of Non-Newtonian Fluid Mechanics"
     year: 2026
     authors:
       - family-names: Jaouhari

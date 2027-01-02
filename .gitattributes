@@ -10,6 +10,7 @@
 *.txt  text eol=lf
 *.yml  text eol=lf
 *.yaml text eol=lf
+*.html text eol=lf
 
 # Treat generated figures and illustrations as binary assets
 *.pdf  binary

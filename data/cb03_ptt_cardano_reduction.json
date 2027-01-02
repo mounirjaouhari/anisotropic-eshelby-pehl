@@ -5,5 +5,15 @@
   "high_wi_N1_power_exponent": 0.6760332699247248,
   "f0_at_gdot_1e5": 74.01547586402152,
   "de_cell_effective_at_gdot_5e4": 0.32084444927141276,
+  "memory_stress_convergence_order_min": 1.9584598918221447,
+  "memory_stress_convergence_order_max": 2.010556212045746,
+  "first_order_flux_boyko_stone_ratio": 1.0000000004072571,
+  "first_order_flux_max_ratio_error": 1.910454128228878e-09,
+  "legacy_closure_pressure_driven_ratio": 2.0000000000000004,
+  "legacy_closure_sliding_ratio_min": -2.000000000000005,
+  "legacy_closure_sliding_ratio_max": 3.1818181818181834,
+  "neutrality_symmetric_cell_rel_flux": 5.029044882281095e-16,
+  "neutrality_groove_rel_flux": 2.5484005476172158e-08,
+  "asymmetric_cell_rel_flux": 0.010202471906921062,
   "status": "PASSED"
 }

@@ -4,9 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-0072B2.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](ENVIRONMENT.md)
 [![Verified Claims](https://img.shields.io/badge/Verified_Claims-8%2F8_(CB--01..CB--08)-009E73.svg)](#4-claim-to-script-and-output-traceability-matrix)
-[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-56B4E9.svg)](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/releases/tag/v1.0.0)
-[![Manuscript: IJNLM](https://img.shields.io/badge/Manuscript-Int._J._Non--Linear_Mech.-D55E00.svg)](#6-citation)
-[![DOI: 10.5281/zenodo.25737378](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25737378-1682D4.svg?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25737378)
+[![Release: v2.0.0](https://img.shields.io/badge/Release-v2.0.0-56B4E9.svg)](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl/releases/tag/v2.0.0)
+[![Manuscript: JNNFM](https://img.shields.io/badge/Manuscript-J._Non--Newton._Fluid_Mech.-D55E00.svg)](#6-citation)
+[![DOI: 10.5281/zenodo.25737377](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25737377-1682D4.svg?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25737377)
 
 **Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces**
 
@@ -15,21 +15,21 @@
 - **Anas Rachid** — ENS, Hassan II University, Casablanca, Morocco · [ORCID: 0000-0002-7579-7005](https://orcid.org/0000-0002-7579-7005)
 
 **Repository:** [https://github.com/mounirjaouhari/anisotropic-eshelby-pehl](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl)  
-**Archive (Zenodo DOI):** [https://doi.org/10.5281/zenodo.25737378](https://doi.org/10.5281/zenodo.25737378)  
+**Archive (Zenodo DOI):** [https://doi.org/10.5281/zenodo.25737377](https://doi.org/10.5281/zenodo.25737377)  
 **License:** [MIT License](LICENSE)
 
 <p align="center">
-  <img src="assets/clinical_codesign_application.jpg" alt="Multiscale clinical and engineering application: 21G viscoelastic hyaluronic acid hydrogel injection paired with 3-zone femtosecond-laser-textured curved femoral condyle hemi-arthroplasty articulating against porous collagen-reinforced tibial cartilage" width="96%">
+  <img src="assets/clinical_codesign_application.jpg" alt="Multiscale clinical and engineering application: 21G viscoelastic hyaluronic acid hydrogel injection paired with a zoned femtosecond-laser-textured curved femoral condyle hemi-arthroplasty articulating against porous collagen-reinforced tibial cartilage" width="96%">
 </p>
 <p align="center">
-  <em><strong>Multiscale clinical and tribological application.</strong> <strong>Left:</strong> Unicompartmental / focal femoral condyle hemi-arthroplasty paired with intra-articular hyaluronic acid (HA) hydrogel viscosupplementation delivered through a clinical 21G hypodermic needle. <strong>Top right:</strong> Femtosecond-laser-sculpted curved prosthetic bearing surface partitioned into inward-pumping herringbone chevrons, medial-pivot circular micro-dimple reservoirs, and peripheral sealing grooves. <strong>Bottom right:</strong> Micron-scale viscoelastic polymer-network fluid film sustained over depth-stratified, collagen-reinforced porous articular cartilage.</em>
+  <em><strong>Multiscale clinical and tribological application (concept illustration).</strong> <strong>Left:</strong> Unicompartmental / focal femoral condyle hemi-arthroplasty paired with intra-articular hyaluronic acid (HA) hydrogel viscosupplementation delivered through a clinical 21G hypodermic needle. <strong>Top right:</strong> Femtosecond-laser-sculpted curved prosthetic bearing surface with zoned micro-textures (elongated grooves on the sliding track, near-circular dimples around the medial pivot); the computed orientation and aspect-ratio fields are those of Figure 9 of the article. <strong>Bottom right:</strong> Micron-scale viscoelastic polymer-network fluid film over depth-stratified, collagen-reinforced porous articular cartilage.</em>
 </p>
 
 ---
 
 ## 1. Overview and Summary of the Work
 
-This repository contains the standalone open-source Python computational framework, finite-element solvers, discrete-adjoint optimization drivers, datasets, and reproduction scripts accompanying the research article *"Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces"*.
+This repository contains the standalone open-source Python computational framework, two-dimensional periodic and quasilinear finite-element solvers, monolithic two- and three-dimensional coupled Biot–Donnan–Reynolds–Eshelby time integrators, discrete-adjoint optimization drivers, standalone 3D WebGL digital-twin viewer, datasets, and reproduction scripts accompanying the research article *"Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces"*.
 
 ### Scientific Problem and Motivation
 
@@ -42,16 +42,19 @@ Designing a laser-textured prosthetic surface or an injectable hydrogel independ
 
 ### Main Results
 
-We establish a thermodynamically passive multiscale poroelastohydrodynamic lubrication (PEHL) formulation on curved Riemannian articular surfaces together with a closed-form anisotropic non-Newtonian Eshelby topological derivative and a discrete-consistent bi-scale adjoint co-design algorithm. Across 13 consecutive cycles of three-dimensional ISO 14243-3 human knee walking gait integrated to periodic limit-cycle equilibrium ($`\lvert\bar{h}^{(m)}(T_{\mathrm{cycle}}) - \bar{h}^{(m)}(0)\rvert < 10^{-5}\,\mu\mathrm{m}`$), simultaneous rheo-topographical co-design achieves **super-additive periodic film retention** while satisfying clinical 21G syringe extrudability ($`F_{\mathrm{piston}} = 24.8\,\mathrm{N} \le 25.0\,\mathrm{N}`$):
+We establish a thermodynamically passive multiscale poroelastohydrodynamic lubrication (PEHL) formulation on curved Riemannian articular surfaces, a closed-form anisotropic non-Newtonian Eshelby law with a quantified quasilinear error, a first-order Reynolds–PTT closure with its neutrality property, and a discrete-consistent bi-scale adjoint co-design algorithm. The three-dimensional knee study solves a monolithic co-moving stratified Biot–Donnan–Reynolds–Eshelby discretization ($`7\times 9\times 3`$, $`N_{\mathrm{dof}} = 505`$; refined to $`9\times 11\times 3`$, $`N_{\mathrm{dof}} = 856`$ in the spatial convergence audit, Appendix B of the article) on a multi-radius sagittal J-curve human femoral condyle ($`R_d = 32\,\mathrm{mm} \to R_p = 18\,\mathrm{mm}`$, $`R_{\mathrm{ML}} = 20\,\mathrm{mm}`$) driven by a $`\mathcal{C}^\infty`$-periodic walking cycle fitted to the tabulated ISO 14243-3 axial load, under the hard constraints $`F_{\mathrm{piston}} \le 20\,\mathrm{N}`$ through a 21G needle and $`R_{\mathrm{split}} \le 1`$. Deterministic multi-start SQP driven by exact 3D backward-Euler discrete-transpose-adjoint gradients, benchmarked against commercial linear (Hyalgan) and crosslinked (Synvisc) hyaluronic acid viscosupplements on the periodic limit cycle, gives:
 
-| Clinical Regime (ISO 14243-3 Periodic Limit Cycle) | $`\bar{h}_{\min}`$ ($`\mu\mathrm{m}`$) | Mean Friction $`\mu_{\mathrm{eff}}`$ | Fluid Support $`W^p / W`$ (%) | Peak Chondrocyte $`\sigma_{\mathrm{VM}}^{\mathrm{eff}}`$ (kPa) | 21G Piston Force $`F_{\mathrm{piston}}`$ (N) |
+| Regime (periodic limit cycle of the 3D J-curve PEHL model) | $`\bar{h}_{\min}`$ ($`\mu\mathrm{m}`$) | Mean Friction $`\mu_{\mathrm{eff}}`$ | Fluid Support $`W^p / W`$ (%) | Peak SZ Stress $`\sigma_{\mathrm{VM}}^{\mathrm{SZ}}`$ (kPa) | 21G Piston Force $`F_{\mathrm{piston}}`$ (N) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Untreated OA** *(degraded fluid + polished implant)* | `0.275` | `0.1348` (`0.0739` at $`\mu_{\mathrm{eq}} = 0.12`$) | `41.6` | `857.3` | `4.4` |
-| **2. Laser Texture Alone** *(textured implant + OA fluid)* | `0.275` | `0.1212` | `43.2` | `773.4` | `4.4` |
-| **3. Hydrogel Alone** *(optimized HA gel + polished implant)* | `0.872` | `0.0029` | `78.7` | `258.8` | `24.8` |
-| **4. Bi-Scale Co-Design** *(joint HA gel + 3-zone laser atlas)* | **`1.047`** (`3.80x`) | **`0.0024`** (`-98.2%` / `-96.8%`) | **`81.7`** | **`244.9`** (`-71.4%`) | **`24.8`** ($`\le 25.0`$) |
+| **1. Untreated OA** *(degraded fluid + polished implant)* | `0.430` | `0.0595` | `62.8` | `517.5` | n/a |
+| **2. Laser Texture Alone** *(textured implant + OA fluid)* | `0.394` | `0.0559` | `62.8` | `565.0` | n/a |
+| **Ref. A. Commercial Linear HA** *(Hyalgan, polished)* | `0.488` | `0.0253` | `68.0` | `277.3` | `12.0` |
+| **Ref. B. Commercial Crosslinked HA** *(Synvisc, polished)* | `0.619` | `0.0087` | `81.8` | `101.1` | `76.2` ($`> 20.0`$) |
+| **3. Hydrogel Alone** *(21G-optimal HA gel + polished implant)* | `0.561` | `0.0115` | `81.1` | `128.1` | `19.1` |
+| **4. Sequential Design** *(hydrogel first, then 3D texture)* | `0.598` | `0.0036` | `81.1` | `104.5` | `19.1` |
+| **5. Simultaneous 3D Bi-Scale Co-Design** | **`1.026`** (`2.38x`) | **`0.0026`** (`-95.6%`) | **`81.0`** | **`103.8`** (`-79.9%`) | **`20.0`** ($`\le 20.0`$) |
 
-> **Super-additive synergy:** Separate interventions yield $`+0.000\,\mu\mathrm{m}`$ (laser alone) and $`+0.596\,\mu\mathrm{m}`$ (hydrogel alone, unrounded sum $`+0.596\,\mu\mathrm{m}`$), whereas simultaneous bi-scale co-design delivers $`+0.772\,\mu\mathrm{m}`$ (+29.4% above the sum of individual levers), maintaining full fluid-film separation above the $`3\sigma_{\mathrm{rms}} = 0.68\,\mu\mathrm{m}`$ asperity threshold throughout the walking cycle.
+> **Three-dimensional synergy, commercial benchmarks, and disclosures:** Laser texturing alone in watery osteoarthritic fluid provides no hydrodynamic lift ($`-0.036\,\mu\mathrm{m}`$), commercial linear HA remains in mixed contact (`0.488` $`\mu\mathrm{m}`$), commercial crosslinked Synvisc violates the 20 N 21G clinical thumb-force limit by nearly fourfold (`76.2 N`), and the 21G-injectable hydrogel alone lifts the film only partially (`0.561` $`\mu\mathrm{m}`$, $`+0.130\,\mu\mathrm{m}`$). Simultaneous 3D PDE-adjoint co-design of rheology and Eshelby-aligned micro-texture crosses the $`3\sigma_{\mathrm{rms}} = 0.68\,\mu\mathrm{m}`$ roughness threshold into full fluid-film separation (`1.026` $`\mu\mathrm{m}`$, $`+0.596\,\mu\mathrm{m}`$), outperforming sequential design (`0.598` $`\mu\mathrm{m}`$). All spatial/temporal refinement, orientation-alignment, asymmetric micro-ramp, deep-flexion (`95°`), regularization-floor, force-ceiling, and prior sensitivity runs are stored in `data/cb08_iso14243_knee_codesign.json` and rendered interactively in `viewer_3d/condyle_pehl_digital_twin.html`.
 
 ---
 
@@ -71,7 +74,7 @@ $$
 
 combining Wan–Guo–Mow conewise tension-only superficial type-II collagen fibril stiffening ($`E_{\mathrm{tens,AP}}^{\mathrm{SZ}} \gg H_A`$), Donnan osmotic swelling pressure $`\pi_{\mathrm{osm}}(e_v)`$ ($`\pi_{\mathrm{osm}}'(e_v) \le 0`$), and Holmes–Mow strain-dependent hydraulic permeability $`k_{\mathrm{hyd}}(e_v) = k_0 \exp(M_k e_v)`$.
 
-**Macromolecular steric-depletion wall slip:** Distinguishing Mow's hydraulic permeability $`k_0 \sim 2.2\times 10^{-15}\,\mathrm{m^4\,N^{-1}\,s^{-1}}`$ from geometric Darcy permeability $`K_0 = \eta_{\mathrm{int}} k_0 \sim 2.2\times 10^{-18}\,\mathrm{m^2}`$ ($`\sqrt{K_0} \approx 1.5\,\mathrm{nm}`$) shows that macroscopic slip at the lower cartilage wall ($`\mathbf{v}_{\tau}(-h/2) = \mathbf{V}^- + c_- \boldsymbol{\tau}_-`$) arises from viscosity amplification across the nanometric HA steric-exclusion sublayer $`\delta_{\mathrm{dep}}`$ plus Beavers–Joseph–Saffman pore penetration $`L_{\mathrm{BJS}}`$:
+**Macromolecular steric-depletion wall slip:** Distinguishing Mow's hydraulic permeability $`k_0 \approx 2.5\times 10^{-15}\,\mathrm{m^4\,N^{-1}\,s^{-1}}`$ from geometric Darcy permeability $`K_0 = \eta_{\mathrm{int}} k_0 \approx 2.5\times 10^{-18}\,\mathrm{m^2}`$ ($`\sqrt{K_0} \approx 1.6\,\mathrm{nm}`$) shows that macroscopic slip at the lower cartilage wall ($`\mathbf{v}_{\tau}(-h/2) = \mathbf{V}^- + c_- \boldsymbol{\tau}_-`$) arises from viscosity amplification across the nanometric HA steric-exclusion sublayer $`\delta_{\mathrm{dep}}`$ plus Beavers–Joseph–Saffman pore penetration $`L_{\mathrm{BJS}}`$:
 
 $$
 \ell_-(\dot{\gamma}_-) = \frac{\eta(\dot{\gamma}_-)}{\eta_{\mathrm{int}}}\bigl(\delta_{\mathrm{dep}} + L_{\mathrm{BJS}}\bigr), \qquad c_- = \frac{\delta_{\mathrm{dep}} + L_{\mathrm{BJS}}}{\eta_{\mathrm{int}}}, \qquad \ell_+ = 0.
@@ -99,15 +102,21 @@ $$
 \int_{\mathcal{Y}}\Bigl[\widetilde{\mathbf{Q}}\bigl(h_{\mathcal{Y}}(\mathbf{y}), \mathbf{G}_0 + \nabla_{\mathbf{y}} w(\mathbf{y}); \mathbf{V}_s\bigr) - \frac{1}{2}h_{\mathcal{Y}}(\mathbf{y})\mathbf{V}_s\Bigr]\cdot\nabla_{\mathbf{y}}\psi(\mathbf{y})\,\mathrm{d}\mathbf{y} = 0.
 $$
 
-**Cardano Phan–Thien–Tanner (PTT) normal-stress reduction:** Using a multi-mode polymer decomposition $`\eta_p = \beta_{\mathrm{ve}}(\eta_0 - \eta_\infty)`$ ($`\beta_{\mathrm{ve}} = 0.12`$) to avoid zero-shear viscosity double-counting, the affine upper-convected PTT network destruction factor $`f_0 \ge 1`$ solves Cardano's depressed cubic (**Proposition 3.4**, `CB-03`):
+**First-order Reynolds–PTT closure and viscoelastic neutrality:** In a multi-mode split, the total viscometric shear stress follows the Carreau–Yasuda curve while the terminal network mode carries $`\eta_p = \beta_{\mathrm{ve}}(\eta_0 - \eta_\infty)`$ ($`\beta_{\mathrm{ve}} = 0.12`$; the split is admissible when $`R_{\mathrm{split}}(\boldsymbol{\theta}) \le 1`$). The affine upper-convected PTT network destruction factor $`f_0 \ge 1`$ solves Cardano's cubic (**Proposition 3.4**, `CB-03`, formal):
 
 $$
-f_0^3 - f_0^2 = 2\kappa_{\mathrm{PTT}}(\lambda_{\mathrm{ve}}\dot{\gamma})^2 \Longrightarrow N_1 = \frac{2\eta_p\lambda_{\mathrm{ve}}}{f_0(\dot{\gamma})^2}\dot{\gamma}^2 = \frac{2\lambda_{\mathrm{ve}}}{\eta_p}\bigl\lVert\boldsymbol{\tau}_{p,\tau z}^{(0)}\bigr\rVert_g^2 \propto \dot{\gamma}^{2/3},
+f_0^3 - f_0^2 = 2\kappa_{\mathrm{PTT}}(\lambda_{\mathrm{ve}}\dot{\gamma})^2 \Longrightarrow N_1 = \frac{2\eta_p\lambda_{\mathrm{ve}}}{f_0(\dot{\gamma})^2}\dot{\gamma}^2 \propto \dot{\gamma}^{2/3}.
 $$
 
-damping the cellular Deborah number $`\widetilde{\mathrm{De}}_{\mathrm{cell}} = (\lambda_{\mathrm{ve}}/f_0)V_s/\ell \ll 1`$ and producing a dimensionally exact normal-stress flux perturbation $`\mathbf{Q}_{\mathrm{PTT}}^{(1)}(\mathbf{y})`$ that vanishes identically on smooth parallel channels ($`\chi \equiv 0`$).
+Expanding to first order in the cellular Deborah number $`\widetilde{\mathrm{De}}_{\mathrm{cell}} = (\lambda_{\mathrm{ve}}/f_0)V_s/\ell`$ gives the first-order memory stress and the film flux $`\mathbf{Q}^{(1)} = -\mathbf{A}\mathbf{G}^{(1)} + \mathbf{Q}_{\mathrm{VE}}`$ without any fitting constant. For a one-dimensional gap $`h(x)`$ whose flat wall slides at speed $`U`$ and which carries the flux $`q`$,
 
-### 2.3 Anisotropic Non-Newtonian Eshelby Theory and Viscoelastic Structure Tensor (Section 4, Theorem 4.1, Proposition 4.2, Theorem 4.3, Corollary 4.4)
+$$
+\frac{\mathrm{d}p^{(1)}}{\mathrm{d}x} = -2\lambda_{\mathrm{ve}}\eta_p\,\frac{(Uh - 6q)(2Uh - 6q)}{h^5}\,\frac{\mathrm{d}h}{\mathrm{d}x},
+$$
+
+which reduces to the pressure-driven Oldroyd-B thin-film result of Boyko & Stone (2022) for $`U = 0`$. The net first-order flux vanishes for centrally symmetric cells and for constant-viscosity unidirectional grooves (**Proposition 3.5**, first-order viscoelastic neutrality): to this order, normal stresses do not change the optimal orientation or aspect ratio of symmetric textures. Since $`\widetilde{\mathrm{De}}_{\mathrm{cell}} \approx 0.32`$ at the reference operating point, these are the leading terms of a formal expansion, not a convergence theorem.
+
+### 2.3 Anisotropic Non-Newtonian Eshelby Theory and Gait-Averaged Structure Tensor (Section 4, Theorem 4.1, Proposition 4.2, Theorem 4.3, Corollary 4.4)
 
 **Matrix-square-root-free exterior Dirichlet-to-Neumann (DtN) identity:** For an isolated unit-area elliptical cavity $`\mathcal{E}_{r,\varphi} = \mathbf{S}_{r,\varphi}(B_1)`$ ($`\mathbf{S}_{r,\varphi} = \mathbf{R}_\varphi \mathrm{diag}(\sqrt{r}, 1/\sqrt{r})\mathbf{R}_\varphi^\top`$, $`\det\mathbf{S}_{r,\varphi} = 1`$) of arbitrary orientation $`\varphi \in [0, \pi)`$ and aspect ratio $`r \in (0, \infty)`$ enclosing the full nonlinear Carreau–Yasuda–BJS interior inside an exterior SPD tangent mobility $`\mathbf{A}_{\mathrm{out}} \in \mathcal{S}_{++}^2`$, the interior pressure-gradient jump $`\nabla_{\mathbf{z}}W\rvert_{\mathcal{E}_{r,\varphi}} \equiv \mathbf{g}_{\mathrm{in}}(r,\varphi)`$ is spatially uniform and the exterior DtN reaction collapses to (**Theorem 4.1**, `CB-04`)
 
@@ -119,29 +128,27 @@ continuously bridging circular dimple nucleation ($`r = 1`$) to one-dimensional 
 
 **Second-order quasilinear exterior consistency:** Against the two-dimensional quasilinear Carreau–Yasuda exterior transmission PDE on $`\mathbb{R}^2 \setminus \overline{\mathcal{E}_{r,\varphi}}`$, the closed-form Eshelby law is exact at arbitrary depth contrast when $`n = 1`$ or $`r \to \infty`$, and second-order consistent $`\mathcal{O}\bigl((\Delta h / h_{\mathrm{out}})^2\bigr)`$ for all $`n \in (0, 1)`$ (optimal groove angle discrepancy $`\le 0.78^\circ`$ up to 125% ablation depth, **Proposition 4.2**, `CB-05`).
 
-**Non-commutative resolvent structure tensor and herringbone symmetry breaking:** Differentiating the exact matrix resolvent $`\mathbf{R}_0 = (\mathbf{A}_{\mathrm{in}} + \kappa_{\mathrm{out}}\mathbf{I}_2)^{-1}`$ ($`\kappa_{\mathrm{out}} = \sqrt{\det\mathbf{A}_{\mathrm{out}}}`$) over the gait cycle assembles the symmetric viscoelastic tribological structure tensor $`\boldsymbol{\mathcal{M}}_{\mathrm{cost}}^{\mathrm{VE}}(\boldsymbol{\xi}) = \boldsymbol{\mathcal{M}}_{\mathrm{cost}}^{(0)}(\boldsymbol{\xi}) + \boldsymbol{\mathcal{M}}_{N_1}(\boldsymbol{\xi})`$. Spectral minimization yields closed-form optimal groove orientations $`\varphi_{\mathrm{VE}}^{\ast}(\boldsymbol{\xi})`$ and the exact rational closed-dimple aspect-ratio law (**Theorem 4.3 & Corollary 4.4**, `CB-06`):
+**Gait-averaged structure tensor, rational aspect-ratio law and equivariance:** Differentiating the exact matrix resolvent $`\mathbf{R}_0 = (\mathbf{A}_{\mathrm{in}} + \kappa_{\mathrm{out}}\mathbf{I}_2)^{-1}`$ ($`\kappa_{\mathrm{out}} = \sqrt{\det\mathbf{A}_{\mathrm{out}}}`$) over the gait cycle assembles the symmetric tribological structure tensor $`\boldsymbol{\mathcal{M}}_{\mathrm{cost}}^{(0)}(\boldsymbol{\xi})`$. Its spectral decomposition yields the optimal groove orientation $`\varphi^{\ast}(\boldsymbol{\xi})`$ and the rational closed-dimple aspect-ratio law (**Theorem 4.3**, `CB-06`):
 
 $$
 r^{\ast}(\boldsymbol{\xi}) = \min\left(r_{\max},\ \frac{\rho\,\bar{a}_{\mathrm{in}} - \bar{\kappa}_{\mathrm{out}}}{\bar{a}_{\mathrm{in}} - \rho\,\bar{\kappa}_{\mathrm{out}}}\right), \qquad \rho := \sqrt{\frac{\mu_{\max}}{\mu_{\min}}},
 $$
 
-while polymeric first normal stresses ($`N_1 > 0`$) break medio-lateral reflection symmetry under transverse squeeze gradients ($`\lvert\Delta\varphi_{\mathrm{VE}}^{\ast}\rvert \le 19.65^\circ`$), partitioning the curved femoral condyle into three functional zones:
+with $`r^{\ast} = 1.00`$ for a Newtonian film and $`r^{\ast} = 1.25,\ 1.37,\ 1.37`$ for $`n = 0.6,\ 0.4,\ 0.28`$ in the benchmark of the article (shear-thinning amplification). The tensor is equivariant under orthogonal changes of the loading frame (**Corollary 4.4**), so mirrored loadings give mirror-image inclined grooves ($`\mp 24.68^\circ`$ in the benchmark) without any normal-stress effect.
 
-- **Zone 1 (Lateral/central sliding track):** Centripetal herringbone chevrons pumping fluid inward against sagittal squeeze leakage;
-- **Zone 2 (Medial screw-home pivot socket):** Near-circular closed micro-dimples ($`r^{\ast} = 1.38`$) acting as isotropic hydrostatic squeeze-film reservoirs;
-- **Zone 3 (Peripheral contact rim):** Tangentially aligned barometric sealing grooves retarding outward Darcy/Stefan boundary drainage.
+**Stage-I 3D PDE-adjoint condylar atlas:** Assembling $`\boldsymbol{\mathcal{M}}_{\mathrm{cost}}^{(0)}(\boldsymbol{\xi})`$ directly from the converged 3D Biot–Donnan–Reynolds pressure gradient $`\nabla_{\Gamma_0} p_0`$ and backward-Euler discrete-transpose Reynolds adjoint field $`\nabla_{\Gamma_0}\lambda_0`$ on the multi-radius J-curve condyle ($`R_d = 32\,\mathrm{mm} \to R_p = 18\,\mathrm{mm}`$, $`R_{\mathrm{ML}} = 20\,\mathrm{mm}`$) yields elongated inclined grooves on the central sliding track and peripheral ring (zone means $`r^{\ast} = 5.90`$ and $`6.14`$ at cap $`r_{\max} = 6.5`$) and lower-eccentricity cavities around the medial pivot disc ($`r^{\ast} = 4.97`$, down to $`r^{\ast} \approx 1.13`$ near the pivot). The three zones are diagnostic reporting regions, not imposed on the solver, and comparing the 3D PDE-adjoint atlas against a collinear-adjoint ansatz ($`\nabla_{\Gamma_0}\lambda_0 \parallel \nabla_{\Gamma_0} p_0`$) reveals a median orientation discrepancy of `48.9°`.
 
-### 2.4 Bi-Scale Discrete-Consistent Adjoint and 21G Syringe Co-Design (Sections 5 & 7, Appendix B, Proposition 5.1)
+### 2.4 Bi-Scale Discrete-Consistent Adjoint and 3D J-Curve Co-Design (Sections 5 & 7, Appendix B, Proposition 5.1)
 
-**Algebraic Weissenberg–Rabinowitsch–Bagley 21G syringe gate:** Clinical thumb-force extrudability ($`F_{\mathrm{piston}} \le 25\,\mathrm{N}`$ at $`Q_{\mathrm{inj}} = 0.08\,\mathrm{mL\,s^{-1}}`$ through a $`21\mathrm{G} \times 40\,\mathrm{mm}`$ needle from a $`3\,\mathrm{mL}`$ barrel, $`16.7:1`$ contraction) reduces to a strictly monotone one-dimensional algebraic root problem incorporating the Cardano Bagley entrance normal-stress drop $`C_{\mathrm{Bag}} N_1(\tau_w)`$ (**Proposition 5.1(i)**).
+**Algebraic Weissenberg–Rabinowitsch–Bagley 21G syringe gate:** Clinical thumb-force extrudability ($`F_{\mathrm{piston}} \le F_{\max} = 20\,\mathrm{N}`$ at $`Q_{\mathrm{inj}} = 0.08\,\mathrm{mL\,s^{-1}}`$ through a $`21\mathrm{G} \times 40\,\mathrm{mm}`$ needle from a $`3\,\mathrm{mL}`$ barrel, $`16.7:1`$ contraction) reduces to a strictly monotone one-dimensional algebraic root problem incorporating the Cardano Bagley entrance normal-stress drop $`C_{\mathrm{Bag}} N_1(\tau_w)`$ (**Proposition 5.1(i)**).
 
-**Single-Cholesky four-mode cellular adjoint and backward-Euler discrete transpose recurrence:** Self-adjointness of the symmetric cell tangent $`\mathbf{K}_{\mathrm{cell}} = \mathbf{L}_c\mathbf{L}_c^\top`$ collapses all macroscopic flux and wall-shear sensitivities onto four universal triangular back-substitutions without solving parameter-derivative cell PDEs (**Proposition 5.1(ii)**), coupled to the discrete-consistent backward-Euler transpose recurrence (`CB-07`):
+**Single-Cholesky four-mode cellular adjoint and backward-Euler discrete transpose recurrence:** Self-adjointness of the symmetric cell tangent $`\mathbf{K}_{\mathrm{cell}} = \mathbf{L}_c\mathbf{L}_c^\top`$ collapses all macroscopic flux and wall-shear sensitivities onto four universal triangular back-substitutions without solving parameter-derivative cell PDEs (**Proposition 5.1(ii)**), coupled to the discrete-consistent backward-Euler transpose recurrence (`CB-07`, 2D strip slopes `1.99 / 2.00`, 3D J-curve condyle slopes `2.00 / 2.00`):
 
 $$
 (\mathbf{J}_{\mathrm{fwd}}^n)^\top \boldsymbol{\Lambda}^n = -(\partial_{\mathbf{Y}^n}\mathcal{J})^\top + \Delta t_{n+1}^{-1}\mathbf{M}_{\mathrm{evol}}^\top \boldsymbol{\Lambda}^{n+1}.
 $$
 
-**Two-stage 3D ISO 14243-3 curved condyle periodic limit-cycle co-design:** Stage I freezes the parameter-free PDE/Eshelby orientation atlas $`\varphi_{\mathrm{VE}}^{\ast}(\boldsymbol{\xi})`$ across the doubly curved condyle ($`R_{\mathrm{AP}} = 26\,\mathrm{mm}`$, $`R_{\mathrm{ML}} = 20\,\mathrm{mm}`$); Stage II co-optimizes $`\boldsymbol{\theta} = (\eta_0, \lambda_c, n, \lambda_{\mathrm{ve}}) \in \Theta_{\mathrm{adm}}`$ jointly with $`(\Delta h, f_{\mathrm{tex}}, r_{\mathrm{lat}}) \in \mathcal{B}_{\mathrm{tex}}`$ via L-BFGS-B over the reduced-order multi-cycle condylar PEHL limit-cycle system (`Appendix B`, Eqs. B.1–B.6; `CB-08`).
+**Monolithic 3D J-curve condylar limit-cycle co-design:** Stage I assembles the orientation and aspect-ratio atlas $`(\varphi^{\ast}(\boldsymbol{\xi}), r^{\ast}(\boldsymbol{\xi}))`$ from the 3D PDE forward and discrete-transpose adjoint fields on the multi-radius J-curve condyle; Stage II optimizes $`\boldsymbol{\theta} = (\eta_0, \lambda_c, n, \lambda_{\mathrm{ve}}) \in \Theta_{\mathrm{adm}}`$ jointly with $`(\Delta h, f_{\mathrm{tex}}, r_{\mathrm{lat}}) \in \mathcal{B}_{\mathrm{tex}}`$ by deterministic multi-start SQP driven by exact 3D discrete-transpose-adjoint gradients (`Appendix B`; `CB-08`), with $`F_{\mathrm{piston}} \le F_{\max}`$ and $`R_{\mathrm{split}} \le 1`$ as hard constraints. Five core optimization regimes plus two commercial clinical HA benchmarks (Hyalgan and Synvisc) are evaluated on the identical 3D osteoarthritic cartilage mesh alongside spatial/temporal refinement, orientation, asymmetric micro-ramp, deep-flexion, floor, syringe-ceiling, and prior sensitivity audits.
 
 ---
 
@@ -158,17 +165,18 @@ anisotropic-eshelby-pehl/
 ├── requirements.txt           # Core open-source dependencies (numpy, scipy, matplotlib)
 ├── reproduce_all.py           # Master CLI runner for all verification suites CB-01..CB-08
 ├── assets/                    # Multiscale clinical and engineering overview illustration
+├── viewer_3d/                 # Standalone solver-fed 3D WebGL PBR digital twin (`condyle_pehl_digital_twin.html`)
 ├── .github/workflows/         # Automated GitHub Actions verification (CB-01..CB-08)
 ├── code/
 │   ├── common/                # Repository-relative paths (`paths.py`) & print styling (`pubstyle.py`)
-│   ├── rheology/              # Carreau-Yasuda-BJS fluidity, Cardano PTT N1, 21G WR-Bagley syringe gate
-│   ├── cell/                  # 2D periodic P1 Reynolds FEM solver & 4-mode single-Cholesky adjoint
+│   ├── rheology/              # Carreau-Yasuda-BJS fluidity, Cardano PTT, split admissibility, 21G WR-Bagley gate
+│   ├── cell/                  # 2D periodic P1 Reynolds FEM, 4-mode Cholesky adjoint, first-order PTT cell closure
 │   ├── eshelby/               # Matrix-root-free Eshelby DtN law, 2D quasilinear FEM, structure tensor
-│   ├── pehl_biot/             # 3-zone stratified osmotic Biot laws & monolithic Biot-Reynolds solver
+│   ├── pehl_biot/             # 3-zone stratified osmotic Biot laws, 2D strip & 3D co-moving J-curve PDE solvers
 │   ├── adjoint_codesign/      # Backward-Euler discrete transpose adjoint & FFT Helmholtz filter
-│   ├── biomechanics/          # 3D curved condyle ISO 14243-3 kinematics & 4-regime limit-cycle co-design
+│   ├── biomechanics/          # J-curve condyle, periodic ISO 14243-3 gait, 3D Stage-I atlas & 7-regime co-design
 │   └── checks/                # One deterministic verification & plotting suite per claim (CB-01..CB-08)
-├── data/                      # Script-generated JSON verification metrics & datasets
+├── data/                      # Script-generated JSON verification metrics & 3D digital-twin spatiotemporal dataset
 └── results/
     ├── figures/               # Vector PDF (`pdf.fonttype=42`) & 600 dpi PNG figures (Figs. 4-11, SM1)
     └── tables/                # Machine-readable CSV & Markdown benchmark tables (Tables 3-5)
@@ -178,14 +186,14 @@ anisotropic-eshelby-pehl/
 flowchart TD
     Common["code/common/ (paths.py, pubstyle.py)"] --> Rheo["code/rheology/ (Carreau-Yasuda-BJS, Cardano PTT, 21G WR-Bagley)"]
     Rheo --> Cell["code/cell/ (2D Periodic P1 Cell FEM & 4-Mode Cholesky Adjoint)"]
-    Rheo --> Esh["code/eshelby/ (D_ext = sqrt(det A_out) S^2, 2D Quasilinear FEM & M_cost^VE)"]
-    Cell --> PEHL["code/pehl_biot/ (3-Zone Stratified Osmotic Biot + Unilateral Cavitation Reynolds)"]
+    Rheo --> Esh["code/eshelby/ (D_ext = sqrt(det A_out) S^2, 2D Quasilinear FEM & M_cost^(0))"]
+    Cell --> PEHL["code/pehl_biot/ (2D Strip & 3D J-Curve Stratified Osmotic Biot-Reynolds Solvers)"]
     PEHL --> Adj["code/adjoint_codesign/ (Discrete Transpose Adjoint & FFT Helmholtz Filter)"]
-    Esh --> Bio["code/biomechanics/ (3D Curved Condyle & ISO 14243-3 Periodic Limit-Cycle Co-Design)"]
+    Esh --> Bio["code/biomechanics/ (J-Curve Condyle, Periodic ISO 14243-3 Gait & 3D PDE Co-Design)"]
     Adj --> Bio
     Bio --> Checks["code/checks/check_cb01..cb08_*.py (Automated Claim Verification Suites)"]
-    Checks --> Data["data/*.json"]
-    Checks --> Out["results/tables/*.{csv,md} & results/figures/*.{pdf,png}"]
+    Checks --> Data["data/*.json (incl. condyle_3d_digital_twin.json)"]
+    Checks --> Out["results/tables/*.{csv,md}, results/figures/*.{pdf,png} & viewer_3d/"]
 ```
 
 ### Subpackage Reference
@@ -193,12 +201,13 @@ flowchart TD
 | Subpackage | Key Modules | Primary Mathematical & Numerical Responsibilities |
 | :--- | :--- | :--- |
 | `code/common` | `paths.py`, `pubstyle.py` | Location-independent relative paths (`REPRO_ROOT`, `DATA_DIR`, `RESULTS_DIR`) and journal-width Matplotlib styling (`Okabe-Ito` palette, $`\ge 1.0\,\mathrm{pt}`$ strokes, Type-42 vector PDF + 600 dpi PNG). |
-| `code/rheology` | `carreau_yasuda.py`, `ptt_viscoelastic.py`, `injectability_wr.py` | Newton–Legendre–Fenchel Carreau–Yasuda fluidity inversion, 16-point Gauss–Legendre Couette–Poiseuille–slip solver, exact Cardano PTT cubic root $`f_0`$, and algebraic Weissenberg–Rabinowitsch–Bagley 21G syringe constraint + analytical gradients. |
-| `code/cell` | `cell_reynolds_solver.py` | Smooth lower-bounded periodic gap $`\mathcal{M}_{\underline{h}}`$, 2D periodic $`\mathbb{P}_1`$ Newton–FEM solver on $`\mathcal{Y} = [0,1)^2`$, homogenized SPD mobility $`\mathbf{A}_{\mathrm{hom}}`$, and 4-mode single-LU/Cholesky cellular sensitivities. |
-| `code/eshelby` | `anisotropic_eshelby.py` | Unimodular shape tensor $`\mathbf{S}_{r,\varphi}`$, exact reaction $`\mathbf{D}_{\mathrm{ext}} = \sqrt{\det\mathbf{A}_{\mathrm{out}}}\,\mathbf{S}_{r,\varphi}^2`$, $`2\times 2`$ interior gradient solver, body-fitted conformal 2D $`\mathbb{P}_1`$ quasilinear exterior FEM on $`B_{R_\infty}(\mathbf{0})`$, and gait-averaged viscoelastic structure tensor $`\boldsymbol{\mathcal{M}}_{\mathrm{cost}}^{\mathrm{VE}}`$. |
-| `code/pehl_biot` | `mixed_biot_reynolds.py`, `coupled_pehl_solver.py` | Three-zone (SZ/MZ/DZ) Wan–Guo–Mow conewise collagen-reinforced osmotic Biot constitutive laws, mixed-lubrication indicator $`\chi_{\mathrm{mix}}(\bar{h})`$, Moreau–Yosida cavitation, monolithic backward-Euler Biot–Reynolds solver with complex-step (`1e-30j`) exact Jacobians, Helmholtz free-energy audit, and discrete transpose adjoint. |
+| `code/rheology` | `carreau_yasuda.py`, `ptt_viscoelastic.py`, `injectability_wr.py` | Newton–Legendre–Fenchel Carreau–Yasuda fluidity inversion, 16-point Gauss–Legendre Couette–Poiseuille–slip solver, exact Cardano PTT cubic root $`f_0`$, zero- and first-order PTT stresses, split-admissibility ratio $`R_{\mathrm{split}}`$, and algebraic Weissenberg–Rabinowitsch–Bagley 21G syringe constraint + analytical gradients. |
+| `code/cell` | `cell_reynolds_solver.py`, `first_order_viscoelastic_cell.py` | Smooth lower-bounded periodic gap $`\mathcal{M}_{\underline{h}}`$, 2D periodic $`\mathbb{P}_1`$ Newton–FEM solver on $`\mathcal{Y} = [0,1)^2`$, homogenized SPD mobility $`\mathbf{A}_{\mathrm{hom}}`$, 4-mode single-LU/Cholesky cellular sensitivities, and the first-order Reynolds–PTT closure (flux $`\mathbf{Q}_{\mathrm{VE}}`$, closed form for a 1D gap, Fourier-spectral cell solver for the neutrality check). |
+| `code/eshelby` | `anisotropic_eshelby.py` | Unimodular shape tensor $`\mathbf{S}_{r,\varphi}`$, exact reaction $`\mathbf{D}_{\mathrm{ext}} = \sqrt{\det\mathbf{A}_{\mathrm{out}}}\,\mathbf{S}_{r,\varphi}^2`$, $`2\times 2`$ interior gradient solver, body-fitted conformal 2D $`\mathbb{P}_1`$ quasilinear exterior FEM on $`B_{R_\infty}(\mathbf{0})`$, and gait-averaged structure tensor $`\boldsymbol{\mathcal{M}}_{\mathrm{cost}}^{(0)}`$ with the rational aspect-ratio law. |
+| `code/pehl_biot` | `mixed_biot_reynolds.py`, `coupled_pehl_solver.py`, `condyle_3d_pehl_solver.py` | Three-zone (SZ/MZ/DZ) Wan–Guo–Mow conewise collagen-reinforced osmotic Biot constitutive laws, mixed-lubrication indicator $`\chi_{\mathrm{mix}}(\bar{h})`$, Moreau–Yosida cavitation, monolithic 2D strip and 3D co-moving J-curve Biot–Donnan–Reynolds–Eshelby solvers with graph-colored complex-step/forward-mode exact Jacobians, Helmholtz free-energy audit, and discrete transpose adjoints. |
 | `code/adjoint_codesign` | `backward_adjoint.py`, `sobolev_helmholtz.py` | Standalone backward-Euler transpose recurrence solver and 2D FFT periodic Helmholtz–Sobolev $`H_{\mathrm{per}}^1(\mathcal{Y})`$ zero-mean shape-gradient projector. |
-| `code/biomechanics` | `iso14243_knee_kinematics.py` | ISO 14243-3 human walking waveforms, rotary screw-home medial-pivot kinematics, Stage-I three-zone condylar laser atlas, and Stage-II 13-cycle periodic limit-cycle L-BFGS-B co-optimization across the four clinical regimes. |
+| `code/biomechanics` | `condyle_jcurve_geometry.py`, `iso14243_knee_kinematics.py` | Multi-radius sagittal J-curve femoral condyle geometry, $`\mathcal{C}^\infty`$-periodic Fourier fit to tabulated ISO 14243-3 axial loads with medial-pivot kinematics, Stage-I 3D PDE-adjoint atlas, and Stage-II monolithic 3D PDE-adjoint multi-start SQP co-design across 5 optimization regimes, 2 commercial HA benchmarks, and 7 sensitivity families. |
+| `viewer_3d` | `condyle_pehl_digital_twin.html` | Standalone zero-dependency Three.js WebGL2 PBR 3D digital twin driven directly by `data/condyle_3d_digital_twin.json` (both live HTTP `fetch` and offline embedded `file://`), visualizing the multi-radius J-curve condyle, non-overlapping Eshelby micro-cavity relief, stratified SZ/MZ/DZ cartilage fields ($`\bar{h}, p_0, p_{p,\mathrm{SZ}}, \sigma_{\mathrm{VM}}^{\mathrm{SZ}}`$), and 21G syringe telemetry across all 7 regimes. |
 
 ---
 
@@ -208,12 +217,12 @@ flowchart TD
 | :---: | :--- | :--- | :--- | :--- |
 | **`CB-01`** | **Theorem 2.1** (`PROVED`): Steric-depletion/BJS slip limits, Clausius–Duhem passivity & SZ collagen confinement | `check_cb01_passivity_and_bjs.py` | `cb01_passivity_and_bjs.json` | `table3_passivity_and_bjs.{csv,md}`, `fig04_passivity_and_sz_pressurization.{pdf,png}` |
 | **`CB-02`** | **Lemma 3.1, Prop. 3.2, Thm. 3.3** (`PROVED`): Carreau–Yasuda monotonicity, Schur BJS symmetry & $`1/n`$ anisotropy | `check_cb02_carreau_cell_monotonicity.py` | `cb02_carreau_cell_monotonicity.json` | Curves rendered jointly in `fig05` & `fig_sm01` |
-| **`CB-03`** | **Proposition 3.4** (`FORMAL`): Cardano PTT stretch root $`f_0`$, $`N_2/N_1 = -\xi/2`$ & $`N_1 \propto \dot{\gamma}^{2/3}`$ scaling | `check_cb03_ptt_cardano_reduction.py` | `cb03_ptt_cardano_reduction.json` | `fig05_carreau_ptt_anisotropy.{pdf,png}` |
+| **`CB-03`** | **Propositions 3.4 & 3.5** (`FORMAL`): Cardano PTT stretch root $`f_0`$, $`N_1 \propto \dot{\gamma}^{2/3}`$, first-order Reynolds–PTT closure & first-order neutrality of symmetric textures | `check_cb03_ptt_cardano_reduction.py` | `cb03_ptt_cardano_reduction.json` | `fig05_carreau_ptt_anisotropy.{pdf,png}` |
 | **`CB-04`** | **Theorem 4.1** (`PROVED`): $`\mathbf{D}_{\mathrm{ext}} = \sqrt{\det\mathbf{A}_{\mathrm{out}}}\,\mathbf{S}_{r,\varphi}^2`$, uniform interior field & Rayleigh limit | `check_cb04_anisotropic_eshelby_exact.py` | `cb04_anisotropic_eshelby_exact.json` | Verified in `table4` & `fig06b` |
 | **`CB-05`** | **Proposition 4.2** (`PROVED`): 2D quasilinear Carreau exterior FEM & $`\mathcal{O}\bigl((\Delta h/h_{\mathrm{out}})^2\bigr)`$ consistency | `check_cb05_quasilinear_exterior_fem.py` | `cb05_quasilinear_exterior_fem.json` | `table4_eshelby_quasilinear_audit.{csv,md}`, `fig06_eshelby_vs_quasilinear_fem.{pdf,png}` |
-| **`CB-06`** | **Theorem 4.3 & Cor. 4.4** (`PROVED`): Non-commutative resolvent structure tensor & 3-zone condyle atlas | `check_cb06_structure_tensor_and_ve_shift.py` | `cb06_structure_tensor_and_ve_shift.json` | `fig09_condyle_3zone_laser_atlas.{pdf,png}` |
-| **`CB-07`** | **Proposition 5.1 & Eq. (41)** (`PROVED`): Discrete transpose adjoint $`\mathcal{O}(s^2)`$ Taylor & 21G WR–Bagley gate | `check_cb07_adjoint_taylor_and_wr.py` | `cb07_adjoint_taylor_and_wr.json` | `fig07_adjoint_taylor_and_syringe.{pdf,png}`, `fig_sm01_unit_and_taylor_tests.{pdf,png}` |
-| **`CB-08`** | **Numerical Finding 7.1** (`NUMERICAL`): 3D ISO 14243-3 periodic limit-cycle 4-regime clinical co-design | `check_cb08_iso14243_knee_codesign.py` | `cb08_iso14243_knee_codesign.json` | `table5_iso14243_clinical_codesign.{csv,md}`, `fig08_condyle_3d_and_iso14243_inputs.{pdf,png}`, `fig10_multicycle_and_pocket_mechanism.{pdf,png}`, `fig11_iso14243_clinical_codesign.{pdf,png}` |
+| **`CB-06`** | **Theorem 4.3 & Cor. 4.4** (`PROVED`): Gait-averaged structure tensor, rational aspect-ratio law, orthogonal equivariance & 3D PDE-adjoint J-curve condylar atlas | `check_cb06_structure_tensor_and_ve_shift.py` | `cb06_structure_tensor_and_ve_shift.json` | `fig08_condyle_3d_and_iso14243_inputs.{pdf,png}`, `fig09_condyle_3zone_laser_atlas.{pdf,png}` |
+| **`CB-07`** | **Proposition 5.1 & Eq. (44)** (`PROVED`): 2D & 3D discrete transpose adjoint $`\mathcal{O}(s^2)`$ Taylor & 21G WR–Bagley gate | `check_cb07_adjoint_taylor_and_wr.py` | `cb07_adjoint_taylor_and_wr.json` | `fig07_adjoint_taylor_and_syringe.{pdf,png}`, `fig_sm01_unit_and_taylor_tests.{pdf,png}` |
+| **`CB-08`** | **Numerical Finding 7.1** (`NUMERICAL`): Synergy of hydrogel rheology and Eshelby micro-texture in the monolithic 3D J-curve Biot–Donnan–Reynolds–Eshelby PDE (7 regimes + sensitivities + 3D digital twin) | `check_cb08_iso14243_knee_codesign.py` | `cb08_iso14243_knee_codesign.json`, `condyle_3d_digital_twin.json` | `table5_iso14243_clinical_codesign.{csv,md}`, `fig10_multicycle_and_pocket_mechanism.{pdf,png}`, `fig11_iso14243_clinical_codesign.{pdf,png}`, `viewer_3d/condyle_pehl_digital_twin.html` |
 
 ---
 
@@ -254,7 +263,7 @@ If you use this theoretical model, numerical methodology, or software package in
 @article{JaouhariRachid2026EshelbyPEHL,
   author  = {Jaouhari, Mounir and Rachid, Anas},
   title   = {Anisotropic Non-{N}ewtonian {E}shelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces},
-  journal = {International Journal of Non-Linear Mechanics},
+  journal = {Journal of Non-Newtonian Fluid Mechanics},
   year    = {2026},
   note    = {Submitted manuscript}
 }
@@ -266,12 +275,12 @@ If you use this theoretical model, numerical methodology, or software package in
 @software{JaouhariRachid2026Code,
   author    = {Jaouhari, Mounir and Rachid, Anas},
   title     = {{anisotropic-eshelby-pehl}: Reproducibility and Bi-Scale Co-Design Package for Curved Synovial Poroelastohydrodynamic Lubrication},
-  year      = {2026},
-  version   = {1.0.0},
+  year      = {2027},
+  version   = {2.0.0},
   license   = {MIT},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25737378},
-  url       = {https://doi.org/10.5281/zenodo.25737378}
+  doi       = {10.5281/zenodo.25737377},
+  url       = {https://doi.org/10.5281/zenodo.25737377}
 }
 ```
 
@@ -279,4 +288,4 @@ If you use this theoretical model, numerical methodology, or software package in
 
 ## 7. License
 
-This software package, its verification scripts, and its generated datasets and figures are distributed under the terms of the [MIT License](LICENSE) (`Copyright (c) 2026 Mounir Jaouhari and Anas Rachid`).
+This software package, its verification scripts, and its generated datasets and figures are distributed under the terms of the [MIT License](LICENSE) (`Copyright (c) 2026-2027 Mounir Jaouhari and Anas Rachid`).

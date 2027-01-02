@@ -55,7 +55,7 @@ CLAIM_SPECS: dict[str, tuple[str, str]] = {
     ),
     "CB-03": (
         "checks.check_cb03_ptt_cardano_reduction",
-        "Sec. 3.2, Prop. 3.4: Exact Cardano PTT stretch root f0 and N1 ~ gdot^(2/3) scaling (Fig. 5)",
+        "Sec. 3.2: Cardano PTT stretch root, exact first-order Reynolds-PTT closure & first-order neutrality (Fig. 5)",
     ),
     "CB-04": (
         "checks.check_cb04_anisotropic_eshelby_exact",
@@ -67,7 +67,7 @@ CLAIM_SPECS: dict[str, tuple[str, str]] = {
     ),
     "CB-06": (
         "checks.check_cb06_structure_tensor_and_ve_shift",
-        "Sec. 4.3, Thm. 4.3, Cor. 4.4: Non-commutative resolvent structure tensor & 3-zone condyle atlas (Fig. 9)",
+        "Sec. 4.3, Thm. 4.3, Cor. 4.4: Structure tensor, orthogonal equivariance & computed condyle atlas (Figs. 8, 9)",
     ),
     "CB-07": (
         "checks.check_cb07_adjoint_taylor_and_wr",
@@ -75,7 +75,7 @@ CLAIM_SPECS: dict[str, tuple[str, str]] = {
     ),
     "CB-08": (
         "checks.check_cb08_iso14243_knee_codesign",
-        "Sec. 7 & App. B, Num. Finding 7.1: 3D ISO 14243-3 periodic limit-cycle 4-regime co-design (Table 5, Figs. 8, 10, 11)",
+        "Sec. 7 & App. B, Num. Finding 7.1: constrained multi-start limit-cycle co-design, gait surrogate (Table 5, Figs. 10, 11)",
     ),
 }
 

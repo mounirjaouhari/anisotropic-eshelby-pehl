@@ -11,7 +11,7 @@ jobs:
   verify-claims:
     name: Verify Claims CB-01..CB-08 (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:

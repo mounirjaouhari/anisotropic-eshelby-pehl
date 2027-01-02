@@ -1,18 +1,113 @@
 {
   "claim": "CB-06",
-  "unidirectional_couette_ve_shift_deg": 0.0,
-  "herringbone_shift_pos_GML_deg": 2.841330914157259,
-  "herringbone_shift_neg_GML_deg": -2.841330914157246,
-  "herringbone_antisymmetry_error_deg": 1.2878587085651816e-14,
-  "eccentricity_by_n": {
-    "1.00": 1.0000000000054636,
-    "0.60": 1.2845787183905397,
-    "0.40": 1.534181486759338,
-    "0.28": 1.7502718654831337
+  "reference_gel_params": {
+    "eta0": 11.0,
+    "lambda_c": 0.2,
+    "n": 0.36,
+    "lambda_ve": 0.026,
+    "F_piston_21G_N": 19.149006993024354,
+    "split_ratio_max": 0.8160547990106796
   },
-  "condyle_zone1_mean_r_ptt": 6.000629826364067,
-  "condyle_zone2_pivot_mean_r_ptt": 1.3840824205556848,
-  "condyle_max_ve_shift_deg": 20.71853845410212,
-  "grid_9x11_vs_13x15_zone2_r_diff": 0.10338643154687799,
+  "unidirectional_offdiagonal_rel": 0.0,
+  "unidirectional_axis_deviation_deg": 0.0,
+  "equivariance_rel_error": 5.630108711075525e-16,
+  "mirror_phi_pos_GML_deg": -24.681754330511698,
+  "mirror_phi_neg_GML_deg": 24.681754330511698,
+  "mirror_antisymmetry_error_deg": 0.0,
+  "eccentricity_by_n": {
+    "1.00": 1.000000000006569,
+    "0.60": 1.253499394651332,
+    "0.40": 1.372898570635305,
+    "0.28": 1.374636059972651
+  },
+  "atlas_reference_gel": {
+    "zone1_mean_r": 5.897647117929435,
+    "zone1_fraction_at_rmax": 0.8055555555555556,
+    "zone1_mean_inclination_to_AP_deg": 60.19501964258762,
+    "zone2_mean_r": 4.966266814623235,
+    "zone2_fraction_at_rmax": 0.42857142857142855,
+    "zone2_mean_inclination_to_AP_deg": 63.70211555339012,
+    "zone3_mean_r": 6.135686986876634,
+    "zone3_fraction_at_rmax": 0.9107142857142857,
+    "zone3_mean_inclination_to_AP_deg": 44.60359131595068,
+    "zone1_median_dev_from_pivot_circumferential_deg": 67.13465509612199,
+    "zone3_median_dev_from_rim_tangent_deg": 70.92330168427524
+  },
+  "atlas_oa_fluid": {
+    "zone1_mean_r": 5.2434765164058375,
+    "zone1_fraction_at_rmax": 0.6111111111111112,
+    "zone1_mean_inclination_to_AP_deg": 53.40771813018402,
+    "zone2_mean_r": 3.663684704885692,
+    "zone2_fraction_at_rmax": 0.2857142857142857,
+    "zone2_mean_inclination_to_AP_deg": 31.58423437983337,
+    "zone3_mean_r": 6.24866360958424,
+    "zone3_fraction_at_rmax": 0.8928571428571429,
+    "zone3_mean_inclination_to_AP_deg": 50.0667234263491,
+    "zone1_median_dev_from_pivot_circumferential_deg": 55.9662261732243,
+    "zone3_median_dev_from_rim_tangent_deg": 50.073920304535584
+  },
+  "atlas_prescribed_dome_ansatz": {
+    "zone1_mean_r": 5.942193793326918,
+    "zone1_fraction_at_rmax": 0.7777777777777778,
+    "zone1_mean_inclination_to_AP_deg": 44.33517422036421,
+    "zone2_mean_r": 3.2902387974190823,
+    "zone2_fraction_at_rmax": 0.14285714285714285,
+    "zone2_mean_inclination_to_AP_deg": 39.51796178851856,
+    "zone3_mean_r": 6.269209106937331,
+    "zone3_fraction_at_rmax": 0.9285714285714286,
+    "zone3_mean_inclination_to_AP_deg": 37.727243970695255,
+    "zone1_median_dev_from_pivot_circumferential_deg": 29.062880709978174,
+    "zone3_median_dev_from_rim_tangent_deg": 28.532797582600722
+  },
+  "pde_vs_ansatz_orientation_dev_median_deg": 48.94655930275033,
+  "pde_vs_ansatz_zone2_r_diff": 1.6760280172041524,
+  "atlas_r_max": 6.5,
+  "atlas_rmax12_zone1_mean_r": 10.166373495656794,
+  "atlas_rmax12_zone1_fraction_at_rmax": 0.75,
+  "gel_vs_oa_orientation_dev_median_deg": 9.343168257686683,
+  "gel_vs_oa_orientation_dev_max_deg": 60.38321516005649,
+  "grid_9x11_vs_13x15_zone2_r_diff": 1.2872420200671297,
+  "grid_13x15_zone1_mean_r": 5.678501536668717,
+  "adjoint_scale_x10_max_orientation_dev_deg": 7.287045992086827e-14,
+  "adjoint_scale_x10_max_r_dev": 6.661338147750939e-15,
+  "adjoint_rotation_median_orientation_dev_deg": {
+    "30": 9.604517220623656,
+    "90": 30.743331349317327,
+    "180": 64.43786982248521
+  },
+  "gait_surrogate": {
+    "F_peak_N": 2606.5247912771533,
+    "F_peak_phase_percent": 12.925,
+    "F_second_peak_N": 2438.8940327061955,
+    "F_min_N": 156.15922938240814,
+    "F_condyle_peak_N": 72.9826941557603,
+    "iso_table1_rms_diff_N": 15.100528834954329,
+    "theta_min_deg": 2.023022371300968,
+    "theta_max_deg": 61.9549201835614,
+    "R_AP_min_mm": 20.52352579330046,
+    "R_AP_max_mm": 31.97656460803861,
+    "rollback_max_mm": 3.8114674949648406,
+    "AP_excursion_mm": 10.536878339238468,
+    "V_AP_max_mm_s": 44.430826371040446,
+    "IE_excursion_deg": 12.284099852507921,
+    "omega_IE_max_deg_s": 88.97653588472627,
+    "net_IE_rotation_deg": 1.6284439969093206e-15,
+    "net_AP_translation_mm": 3.552713678800501e-15,
+    "net_entrainment_mm": -1.3322676295501878e-15,
+    "net_flexion_deg": 3.2568879938186413e-15,
+    "F_periodicity_jump_N": 2.7821077139833505e-06,
+    "omega_periodicity_jump_rad_s": 5.203423192323697e-09,
+    "stance_fraction_checked": 0.6
+  },
+  "gait_low_speed_windows_percent": [
+    [
+      8.958333333333334,
+      9.583333333333332
+    ],
+    [
+      41.66666666666667,
+      67.91666666666667
+    ]
+  ],
   "status": "PASSED"
 }

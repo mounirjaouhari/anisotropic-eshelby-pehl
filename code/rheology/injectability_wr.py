@@ -2,7 +2,7 @@
 normal-stress entrance drop (Section 5.2, Proposition 5.1(i), Eqs. 38--40; Claim `CB-07`).
 
 Evaluates clinical extrusion through a 21G x 40 mm intra-articular needle coupled to a 3 mL barrel
-(`R_barrel / R_needle = 16.7 : 1` contraction) under ergonomic thumb-force constraint `F_piston <= 25 N`,
+(`R_barrel / R_needle = 16.7 : 1` contraction) under the clinical injection-force constraint `F_piston <= F_max = 20 N` (Chen et al. 2017),
 together with exact analytical Fréchet derivatives wrt `(eta_0, lambda_c, n, a)` and `lambda_ve`.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ class SyringeSpec:
     L_needle: float = 40.0e-3     # Needle length [m]
     R_barrel: float = 4.30e-3     # 3 mL syringe barrel inner radius [m]
     Q_inj: float = 0.08e-6        # Target clinical injection flow rate (0.08 mL/s) [m^3/s]
-    F_max: float = 25.0           # Maximum ergonomic thumb force [N]
+    F_max: float = 20.0           # Clinically relevant injection-force ceiling (Chen et al. 2017: < 20 N) [N]
     F_glide: float = 3.0          # Plunger seal dry friction [N]
     C_bagley: float = 1.5         # Barrel-to-needle contraction Bagley normal-stress factor [-]
     kappa_ptt: float = 0.05       # PTT extensibility saturation parameter [-]

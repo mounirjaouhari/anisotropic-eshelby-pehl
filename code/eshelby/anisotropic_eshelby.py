@@ -1,5 +1,5 @@
 """Anisotropic non-Newtonian Eshelby exterior reaction theory, nonlinear interior polarization solver,
-body-fitted 2D P1 quasilinear exterior FEM solver, and gait-averaged viscoelastic structure tensor
+body-fitted 2D P1 quasilinear exterior FEM solver, and gait-averaged structure tensor
 (Section 4, Theorems 4.1 & 4.3, Proposition 4.2, Corollary 4.4; Claims `CB-04`, `CB-05`, `CB-06`).
 
 Manuscript equations implemented:
@@ -8,8 +8,8 @@ Manuscript equations implemented:
     monotone interior pressure-gradient jump `g_in(r, phi)`.
   - Eq. (30), Proposition 4.2: Two-dimensional conformal P1 finite-element solver on `B_{R_inf}(0)`
     for both the tangent-exterior transmission problem and the full quasilinear Carreau-Yasuda exterior PDE.
-  - Eqs. (32)--(36), Theorem 4.3 & Corollary 4.4: Non-commutative resolvent structure tensor
-    `M_cost^VE = M_cost^(0) + M_{N1}`, rational dimple eccentricity law `r*`, and `N1` chevron rotation.
+  - Theorem 4.3 & Corollary 4.4: Non-commutative resolvent structure tensor `M_cost^(0)`, rational
+    dimple eccentricity law `r*`, and orthogonal equivariance of the optimal groove law.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
 from rheology.carreau_yasuda import CarreauYasudaParams, solve_film_flux_bjs, vector_fluidity_and_jacobian
-from rheology.ptt_viscoelastic import integrated_normal_stress_moments
 
 
 def shape_tensor_S(r: float, phi: float) -> np.ndarray:
@@ -309,91 +308,52 @@ def solve_exterior_transmission_fem_2d(
     return out_payload
 
 
-def assemble_viscoelastic_structure_tensor(
+def assemble_structure_tensor(
     h_out_t: np.ndarray,
     Delta_h: float,
     G0_t: np.ndarray,
     Vs_t: np.ndarray,
-    Vbar_t: np.ndarray,
     grad_lambda0_t: np.ndarray,
-    Lambda_N_t: np.ndarray | None,
     dt_weights: np.ndarray,
     cy_params: CarreauYasudaParams,
-    lambda_ve: float = 0.0,
-    kappa_ptt: float = 0.05,
-    ell_cell: float = 80.0e-6,
     L_slip_minus: float = 8.0e-9,
-    beta_ve: float = 0.12,
 ) -> dict[str, np.ndarray | float]:
-    """Assemble gait-averaged viscous structure tensor `M_0` and parameter-free PTT normal-stress
-    structure tensor `M_N1` ([Claim: CB-06]).
+    """Assemble the gait-averaged structure tensor `M_cost^(0)` of Theorem 4.3 ([Claim: CB-06]).
 
     Uses the exact non-commutative resolvent differential `d((A_in + kappa_out S^2)^{-1})|_{r=1}
     = -kappa_out R_0 (Delta S) R_0` with `R_0 = (A_in + kappa_out I_2)^{-1}`, so
         `M_0 = +int_0^{T_cycle} kappa_out Sym((R_0 p_adj) (x) (R_0 j_jump)) dt`,
-    and the dimensionally exact, parameter-free viscoelastic normal-stress operator (Eq. 35)
-        `M_N1 = int_0^{T_cycle} kappa_out [ -(1 / ell_cell) ||R_0 p_adj|| Sym(R_0 A_in dev(Delta T_{N1}))
-                                            + Sym((R_0 p_adj) (x) (R_0 j_{N1}^{adv})) ] dt`,
-    with `j_{N1}^{adv} = -(lambda_eff / (2 ell_cell h_out)) A_out Delta T_{N1} V_s` in `[m^2 s^{-1}]`.
+    with `p_adj = -(A_in - A_out) grad lambda_0` and `j_jump = Q_in - Q_out - (Delta_h / 2) V_s`.
+
+    The tensor depends on the hydrogel only through its viscometric (Carreau-Yasuda) flow curve: by the
+    first-order neutrality of centrally symmetric cavities (Formal Result 3.5) the polarization of an
+    elliptical cavity carries no `O(De_cell)` normal-stress correction.
     """
     M0 = np.zeros((2, 2), dtype=float)
-    M_N1 = np.zeros((2, 2), dtype=float)
-    n_steps = len(dt_weights)
     w_tot = max(float(np.sum(dt_weights)), 1.0e-30)
     a_in_acc = 0.0
     kappa_out_acc = 0.0
 
-    for k in range(n_steps):
+    for k in range(len(dt_weights)):
         w_dt = float(dt_weights[k])
         h_out = float(h_out_t[k])
-        h_in = h_out + Delta_h
-        G0 = G0_t[k]
         Vs = Vs_t[k]
-        grad_lam = grad_lambda0_t[k]
-
-        out_m = integrated_normal_stress_moments(
-            h_out, G0, Vs, cy_params, lambda_ve, kappa_ptt, 0.0, L_slip_minus, beta_ve=beta_ve
-        )
-        in_m = integrated_normal_stress_moments(
-            h_in, G0, Vs, cy_params, lambda_ve, kappa_ptt, 0.0, L_slip_minus, beta_ve=beta_ve
-        )
-        f_out = out_m["film"]
-        f_in = in_m["film"]
+        f_out = solve_film_flux_bjs(h_out, G0_t[k], Vs, cy_params, 0.0, L_slip_minus)
+        f_in = solve_film_flux_bjs(h_out + Delta_h, G0_t[k], Vs, cy_params, 0.0, L_slip_minus)
 
         A_out = f_out["A_mob"]
         A_in = f_in["A_mob"]
         kappa_out = np.sqrt(float(np.linalg.det(A_out)))
-        a_in_sc = np.sqrt(float(np.linalg.det(A_in)))
-        a_in_acc += w_dt * a_in_sc
+        a_in_acc += w_dt * np.sqrt(float(np.linalg.det(A_in)))
         kappa_out_acc += w_dt * kappa_out
 
-        # Exact non-commutative resolvent R_0 = (A_in + kappa_out I_2)^{-1}
         R0 = np.linalg.inv(A_in + kappa_out * np.eye(2))
-        J_jump = f_in["Q_tilde"] - f_out["Q_tilde"] - 0.5 * Delta_h * Vs
-        P_adj = -(A_in - A_out) @ grad_lam
-
-        rp = R0 @ P_adj
-        rj = R0 @ J_jump
-        sym_visc = 0.5 * kappa_out * (np.outer(rp, rj) + np.outer(rj, rp))
-        M0 += w_dt * sym_visc
-
-        if lambda_ve > 0.0:
-            delta_N1 = out_m["N1_bar"] - in_m["N1_bar"]
-            dev_N1 = delta_N1 - 0.5 * np.trace(delta_N1) * np.eye(2)
-            lam_eff = float(out_m["lambda_eff_mean"])
-            # 1. Parameter-free interior-resolvent normal-stress rim dipole [||grad_lam|| * m^2 / s]
-            r0_ain_dev = R0 @ (A_in @ dev_N1)
-            rim_quad = -(kappa_out / ell_cell) * float(np.linalg.norm(rp)) * 0.5 * (r0_ain_dev + r0_ain_dev.T)
-            # 2. Parameter-free mobility-converted convective normal-stress flux jump [m^2 / s]
-            J_N1_adv = -(lam_eff / (2.0 * ell_cell * h_out)) * (A_out @ (delta_N1 @ Vs))
-            rj_ve = R0 @ J_N1_adv
-            sym_adv = 0.5 * kappa_out * (np.outer(rp, rj_ve) + np.outer(rj_ve, rp))
-            M_N1 += w_dt * (rim_quad + sym_adv)
+        rj = R0 @ (f_in["Q_tilde"] - f_out["Q_tilde"] - 0.5 * Delta_h * Vs)
+        rp = R0 @ (-(A_in - A_out) @ grad_lambda0_t[k])
+        M0 += w_dt * 0.5 * kappa_out * (np.outer(rp, rj) + np.outer(rj, rp))
 
     return {
         "M0": M0,
-        "M_N1": M_N1,
-        "M_VE": M0 + M_N1,
         "a_in_mean": float(a_in_acc / w_tot),
         "kappa_out_mean": float(kappa_out_acc / w_tot),
     }

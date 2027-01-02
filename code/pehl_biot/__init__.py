@@ -9,6 +9,7 @@ Implements Section 2 (Theorem 2.1) and Section 5.2 (Eq. 41):
 """
 from __future__ import annotations
 
+from .condyle_3d_pehl_solver import Condyle3DPEHLSolver
 from .coupled_pehl_solver import CoupledStripPEHLSolver
 from .mixed_biot_reynolds import (
     StratifiedCartilageParams,
@@ -23,6 +24,7 @@ from .mixed_biot_reynolds import (
 )
 
 __all__ = [
+    "Condyle3DPEHLSolver",
     "CoupledStripPEHLSolver",
     "StratifiedCartilageParams",
     "ateshian_load_sharing_friction",

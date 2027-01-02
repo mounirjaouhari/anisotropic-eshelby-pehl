@@ -254,11 +254,11 @@
     "ref_y": 2.4210526315789473
   },
   "max_discrete_passivity_violation_J_per_m": 0.0,
-  "wp_peak_healthy_percent": 86.65543871973543,
-  "wp_peak_isotropic_no_sz_percent": 65.20591395504462,
-  "wp_end_healthy_percent": 86.65543871973543,
+  "wp_peak_healthy_percent": 86.69667032093287,
+  "wp_peak_isotropic_no_sz_percent": 65.27532143551079,
+  "wp_end_healthy_percent": 86.69667032093287,
   "wp_end_oa_percent": 85.25520609420872,
-  "k0_mow_healthy_m4_Ns": 2.2e-15,
-  "K0_darcy_healthy_m2": 2.2e-18,
+  "k0_mow_healthy_m4_Ns": 2.519e-15,
+  "K0_darcy_healthy_m2": 2.5190000000000002e-18,
   "status": "PASSED"
 }
