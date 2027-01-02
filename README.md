@@ -11,8 +11,8 @@
 **Anisotropic Non-Newtonian Eshelby Theory and Adjoint Bi-Scale Co-Design of Viscoelastic Hydrogels and Laser-Textured Articular Implants on Curved Porous Surfaces**
 
 **Authors:**  
-- **Mounir Jaouhari** *(Corresponding author)* — ENS, Hassan II University, Casablanca, Morocco · [ORCID: 0000-0002-2616-9889](https://orcid.org/0000-0002-2616-9889) · `mounir.jaouhari-etu@etu.univh2c.ma`  
-- **Anas Rachid** — ENS, Hassan II University, Casablanca, Morocco · [ORCID: 0000-0002-7579-7005](https://orcid.org/0000-0002-7579-7005)
+- **Mounir Jaouhari** *(Corresponding author)* — Laboratory of Mathematics, Artificial Intelligence and Digital Learning, ENS, Hassan II University of Casablanca, Morocco · [ORCID: 0000-0002-2616-9889](https://orcid.org/0000-0002-2616-9889) · `mounir.jaouhari-etu@etu.univh2c.ma`  
+- **Anas Rachid** — Laboratory of Mathematics, Artificial Intelligence and Digital Learning, ENS, Hassan II University of Casablanca, Morocco · [ORCID: 0000-0002-7579-7005](https://orcid.org/0000-0002-7579-7005)
 
 **Repository:** [https://github.com/mounirjaouhari/anisotropic-eshelby-pehl](https://github.com/mounirjaouhari/anisotropic-eshelby-pehl)  
 **Archive (Zenodo DOI):** [https://doi.org/10.5281/zenodo.25889695](https://doi.org/10.5281/zenodo.25889695)  
